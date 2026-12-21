@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 920" width="1400" height="920" role="img" aria-labelledby="title desc">
+  <title id="title">MIT Delegasyonu — SÇT MUN 2026 Stratejik Zihin Haritası</title>
+  <desc id="desc">Okullarda Şiddet, Suç ve Güvenlik Krizleri gündeminde MIT Delegasyonunun 3 politika sütunu, kürsü ve diplomasi akışı zihin haritası.</desc>
+
+  <defs>
+    <style>
+      .font { font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; }
+      .title-main { font-size: 26px; font-weight: 800; fill: #0F172A; }
+      .title-sub { font-size: 14px; font-weight: 500; fill: #475569; }
+      .center-title { font-size: 20px; font-weight: 800; fill: #FFFFFF; letter-spacing: 0.4px; }
+      .center-sub { font-size: 13px; font-weight: 600; fill: #E2E8F0; }
+      .center-quote { font-size: 12px; font-style: italic; fill: #CBD5E1; }
+      .branch-title { font-size: 16px; font-weight: 800; fill: #FFFFFF; }
+      .branch-num { font-size: 11px; font-weight: 700; letter-spacing: 0.8px; fill: rgba(255,255,255,0.88); }
+      .leaf-title { font-size: 13px; font-weight: 700; fill: #0F172A; }
+      .leaf-sub { font-size: 11.5px; font-weight: 400; fill: #475569; }
+      .footer-text { font-size: 13px; font-weight: 700; fill: #FFFFFF; letter-spacing: 0.3px; }
+      .step-badge { font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+      .tag-text { font-size: 11px; font-weight: 700; }
+    </style>
+
+    <filter id="shadow" x="-8%" y="-10%" width="116%" height="124%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.10"/>
+    </filter>
+    <filter id="shadow-strong" x="-10%" y="-12%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0F172A" flood-opacity="0.18"/>
+    </filter>
+
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="50%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+
+    <linearGradient id="centerGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A31F34"/>
+      <stop offset="55%" stop-color="#7A1727"/>
+      <stop offset="100%" stop-color="#0B3C5D"/>
+    </linearGradient>
+
+    <linearGradient id="crimsonGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#A31F34"/>
+      <stop offset="100%" stop-color="#C22A42"/>
+    </linearGradient>
+
+    <linearGradient id="navyGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0B3C5D"/>
+      <stop offset="100%" stop-color="#145A88"/>
+    </linearGradient>
+
+    <linearGradient id="emeraldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1D6F42"/>
+      <stop offset="100%" stop-color="#278B54"/>
+    </linearGradient>
+
+    <linearGradient id="slateGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#CBD5E1" stroke-width="0.6" stroke-opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1400" height="920" fill="url(#bgGrad)"/>
+  <rect width="1400" height="920" fill="url(#grid)"/>
+
+  <!-- Header Band -->
+  <rect x="0" y="0" width="1400" height="86" fill="#FFFFFF" opacity="0.92"/>
+  <line x1="0" y1="86" x2="1400" y2="86" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="44" y="22" width="8" height="42" rx="4" fill="#A31F34"/>
+  <text x="66" y="45" class="font title-main">MIT Delegasyonu — Stratejik Zihin Haritası</text>
+  <text x="66" y="67" class="font title-sub">SÇT MUN 2026 • Tunçalp Kongre Merkezi / Hacettepe Üniversitesi • Okullarda Şiddet, Suç ve Güvenlik Krizleri</text>
+
+  <!-- Header Pills -->
+  <rect x="1086" y="26" width="136" height="34" rx="17" fill="#FEE2E2" stroke="#A31F34" stroke-width="1.2"/>
+  <text x="1154" y="47" text-anchor="middle" class="font tag-text" fill="#881337">21 Aralık 2026</text>
+  <rect x="1234" y="26" width="122" height="34" rx="17" fill="#E0F2FE" stroke="#0B3C5D" stroke-width="1.2"/>
+  <text x="1295" y="47" text-anchor="middle" class="font tag-text" fill="#0B3C5D">10.00 – 17.30</text>
+
+  <!-- Curved Connector Paths from Center (700, 455) -->
+  <!-- Top-Left: Crimson -->
+  <path d="M 555 415 C 480 390, 495 250, 430 218" fill="none" stroke="#A31F34" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+  <path d="M 430 165 L 430 392" fill="none" stroke="#A31F34" stroke-width="2" stroke-dasharray="4 4" opacity="0.45"/>
+
+  <!-- Top-Right: Navy -->
+  <path d="M 845 415 C 920 390, 905 250, 970 218" fill="none" stroke="#0B3C5D" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+  <path d="M 970 165 L 970 392" fill="none" stroke="#0B3C5D" stroke-width="2" stroke-dasharray="4 4" opacity="0.45"/>
+
+  <!-- Bottom-Left: Emerald -->
+  <path d="M 555 495 C 480 520, 495 620, 430 622" fill="none" stroke="#1D6F42" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+  <path d="M 430 568 L 430 792" fill="none" stroke="#1D6F42" stroke-width="2" stroke-dasharray="4 4" opacity="0.45"/>
+
+  <!-- Bottom-Right: Slate/Amber -->
+  <path d="M 845 495 C 920 520, 905 620, 970 622" fill="none" stroke="#B45309" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+  <path d="M 970 568 L 970 792" fill="none" stroke="#B45309" stroke-width="2" stroke-dasharray="4 4" opacity="0.45"/>
+
+  <!-- Branch Sub-Connectors (Left Side) -->
+  <path d="M 430 198 L 412 198" stroke="#A31F34" stroke-width="2.5"/>
+  <path d="M 430 264 L 412 264" stroke="#A31F34" stroke-width="2.5"/>
+  <path d="M 430 330 L 412 330" stroke="#A31F34" stroke-width="2.5"/>
+  <path d="M 430 396 L 412 396" stroke="#A31F34" stroke-width="2.5"/>
+
+  <path d="M 430 600 L 412 600" stroke="#1D6F42" stroke-width="2.5"/>
+  <path d="M 430 666 L 412 666" stroke="#1D6F42" stroke-width="2.5"/>
+  <path d="M 430 732 L 412 732" stroke="#1D6F42" stroke-width="2.5"/>
+  <path d="M 430 798 L 412 798" stroke="#1D6F42" stroke-width="2.5"/>
+
+  <!-- Branch Sub-Connectors (Right Side) -->
+  <path d="M 970 198 L 988 198" stroke="#0B3C5D" stroke-width="2.5"/>
+  <path d="M 970 264 L 988 264" stroke="#0B3C5D" stroke-width="2.5"/>
+  <path d="M 970 330 L 988 330" stroke="#0B3C5D" stroke-width="2.5"/>
+  <path d="M 970 396 L 988 396" stroke="#0B3C5D" stroke-width="2.5"/>
+
+  <path d="M 970 600 L 988 600" stroke="#B45309" stroke-width="2.5"/>
+  <path d="M 970 666 L 988 666" stroke="#B45309" stroke-width="2.5"/>
+  <path d="M 970 732 L 988 732" stroke="#B45309" stroke-width="2.5"/>
+  <path d="M 970 798 L 988 798" stroke="#B45309" stroke-width="2.5"/>
+
+  <!-- ==================== CENTER NODE ==================== -->
+  <g filter="url(#shadow-strong)">
+    <rect x="545" y="365" width="310" height="180" rx="24" fill="url(#centerGrad)"/>
+    <rect x="553" y="373" width="294" height="164" rx="18" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+  </g>
+  <rect x="615" y="390" width="170" height="24" rx="12" fill="rgba(255,255,255,0.16)"/>
+  <text x="700" y="406" text-anchor="middle" class="font step-badge">SÇT MUN 2026 • RESMİ REHBER</text>
+  <text x="700" y="444" text-anchor="middle" class="font center-title">MIT DELEGASYONU</text>
+  <text x="700" y="468" text-anchor="middle" class="font center-sub">Güvenlik + Özgürlük: Bilimsel Denge</text>
+  <line x1="600" y1="484" x2="800" y2="484" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+  <text x="700" y="505" text-anchor="middle" class="font center-quote">“Algoritma erken sinyal üretir;</text>
+  <text x="700" y="522" text-anchor="middle" class="font center-quote">müdahalenin merkezinde insan vardır.”</text>
+
+  <!-- Small KPI/Focus Pills below center -->
+  <g filter="url(#shadow)">
+    <rect x="562" y="568" width="132" height="46" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="628" y="588" text-anchor="middle" class="font leaf-title" fill="#A31F34">3 Politika Sütunu</text>
+    <text x="628" y="604" text-anchor="middle" class="font leaf-sub">Etik • Siber • Açık</text>
+
+    <rect x="706" y="568" width="132" height="46" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="772" y="588" text-anchor="middle" class="font leaf-title" fill="#0B3C5D">10 Operatif Madde</text>
+    <text x="772" y="604" text-anchor="middle" class="font leaf-sub">8 Giriş • 6 Önerge</text>
+  </g>
+
+  <!-- ==================== QUADRANT 1: TOP-LEFT (CRIMSON) ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="44" y="114" width="386" height="58" rx="14" fill="url(#crimsonGrad)"/>
+  </g>
+  <text x="64" y="135" class="font branch-num">SÜTUN 1 • PRIVACY-FIRST</text>
+  <text x="64" y="158" class="font branch-title">Etik Teknoloji &amp; Erken Uyarı</text>
+
+  <g filter="url(#shadow)">
+    <rect x="44" y="182" width="368" height="54" rx="11" fill="#FFFFFF" stroke="#F1C0C8" stroke-width="1.4"/>
+    <rect x="44" y="182" width="6" height="54" rx="3" fill="#A31F34"/>
+    <text x="64" y="205" class="font leaf-title">Privacy-First Tasarım</text>
+    <text x="64" y="223" class="font leaf-sub">Öğrenci mahremiyetini koruyan erken uyarı mimarisi</text>
+
+    <rect x="44" y="248" width="368" height="54" rx="11" fill="#FFFFFF" stroke="#F1C0C8" stroke-width="1.4"/>
+    <rect x="44" y="248" width="6" height="54" rx="3" fill="#A31F34"/>
+    <text x="64" y="271" class="font leaf-title">Anonimleştirilmiş Veri Analizi</text>
+    <text x="64" y="289" class="font leaf-sub">Kimliksizleştirilmiş sinyallerle risk faktörü tespiti</text>
+
+    <rect x="44" y="314" width="368" height="54" rx="11" fill="#FFFFFF" stroke="#F1C0C8" stroke-width="1.4"/>
+    <rect x="44" y="314" width="6" height="54" rx="3" fill="#A31F34"/>
+    <text x="64" y="337" class="font leaf-title">Yüz Tanıma &amp; Gözetim Yasağı</text>
+    <text x="64" y="355" class="font leaf-sub">Kitlesel biyometrik izleme ve fişlemeye kesin ret</text>
+
+    <rect x="44" y="380" width="368" height="54" rx="11" fill="#FFFFFF" stroke="#F1C0C8" stroke-width="1.4"/>
+    <rect x="44" y="380" width="6" height="54" rx="3" fill="#A31F34"/>
+    <text x="64" y="403" class="font leaf-title">Bağımsız Akademik Denetim</text>
+    <text x="64" y="421" class="font leaf-sub">Algoritmik önyargı kontrolü ve yıllık etki raporu</text>
+  </g>
+
+  <!-- ==================== QUADRANT 2: TOP-RIGHT (NAVY) ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="970" y="114" width="386" height="58" rx="14" fill="url(#navyGrad)"/>
+  </g>
+  <text x="990" y="135" class="font branch-num">SÜTUN 2 • DİJİTAL GÜVENLİK</text>
+  <text x="990" y="158" class="font branch-title">Siber Güvenlik &amp; Dijital Okuryazarlık</text>
+
+  <g filter="url(#shadow)">
+    <rect x="988" y="182" width="368" height="54" rx="11" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.4"/>
+    <rect x="988" y="182" width="6" height="54" rx="3" fill="#0B3C5D"/>
+    <text x="1008" y="205" class="font leaf-title">Siber Zorbalık Önleme</text>
+    <text x="1008" y="223" class="font leaf-sub">Çevrim içi nefret söylemi ve manipülasyonla mücadele</text>
+
+    <rect x="988" y="248" width="368" height="54" rx="11" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.4"/>
+    <rect x="988" y="248" width="6" height="54" rx="3" fill="#0B3C5D"/>
+    <text x="1008" y="271" class="font leaf-title">Uygulamalı Müfredat Modülleri</text>
+    <text x="1008" y="289" class="font leaf-sub">Ortaöğretim ve yükseköğretimde dijital hijyen eğitimi</text>
+
+    <rect x="988" y="314" width="368" height="54" rx="11" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.4"/>
+    <rect x="988" y="314" width="6" height="54" rx="3" fill="#0B3C5D"/>
+    <text x="1008" y="337" class="font leaf-title">Güvenli Bildirim Hattı</text>
+    <text x="1008" y="355" class="font leaf-sub">Kimliği koruyan, cezalandırıcı olmayan yardım kanalı</text>
+
+    <rect x="988" y="380" width="368" height="54" rx="11" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.4"/>
+    <rect x="988" y="380" width="6" height="54" rx="3" fill="#0B3C5D"/>
+    <text x="1008" y="403" class="font leaf-title">Siber Olay Müdahale Protokolü</text>
+    <text x="1008" y="421" class="font leaf-sub">Veri sızıntısı ve oltalama krizlerine hızlı yanıt</text>
+  </g>
+
+  <!-- ==================== QUADRANT 3: BOTTOM-LEFT (EMERALD) ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="44" y="514" width="386" height="58" rx="14" fill="url(#emeraldGrad)"/>
+  </g>
+  <text x="64" y="535" class="font branch-num">SÜTUN 3 • OPEN-SOURCE</text>
+  <text x="64" y="558" class="font branch-title">Bilimsel İş Birliği &amp; Açık Erişim</text>
+
+  <g filter="url(#shadow)">
+    <rect x="44" y="582" width="368" height="54" rx="11" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.4"/>
+    <rect x="44" y="582" width="6" height="54" rx="3" fill="#1D6F42"/>
+    <text x="64" y="605" class="font leaf-title">Açık Kaynaklı Araçlar (Open-Source)</text>
+    <text x="64" y="623" class="font leaf-sub">Lisans maliyetsiz, denetlenebilir güvenlik yazılımları</text>
+
+    <rect x="44" y="648" width="368" height="54" rx="11" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.4"/>
+    <rect x="44" y="648" width="6" height="54" rx="3" fill="#1D6F42"/>
+    <text x="64" y="671" class="font leaf-title">Üniversite–Okul Kriz Ağı</text>
+    <text x="64" y="689" class="font leaf-sub">Yıllık kriz simülasyonu ve ortak çalıştay düzeni</text>
+
+    <rect x="44" y="714" width="368" height="54" rx="11" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.4"/>
+    <rect x="44" y="714" width="6" height="54" rx="3" fill="#1D6F42"/>
+    <text x="64" y="737" class="font leaf-title">Çevrimdışı Hibrit Protokol</text>
+    <text x="64" y="755" class="font leaf-sub">Kırsal ve düşük altyapılı okullar için basılı kılavuz</text>
+
+    <rect x="44" y="780" width="368" height="54" rx="11" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.4"/>
+    <rect x="44" y="780" width="6" height="54" rx="3" fill="#1D6F42"/>
+    <text x="64" y="803" class="font leaf-title">Gönüllü Pilot Uygulamalar</text>
+    <text x="64" y="821" class="font leaf-sub">Yerel mevzuata uyumlu, aşamalı ve ölçülebilir geçiş</text>
+  </g>
+
+  <!-- ==================== QUADRANT 4: BOTTOM-RIGHT (SLATE / AMBER) ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="970" y="514" width="386" height="58" rx="14" fill="url(#slateGrad)"/>
+  </g>
+  <text x="990" y="535" class="font branch-num">KOMİTE STRATEJİSİ • SÇT MUN</text>
+  <text x="990" y="558" class="font branch-title">Kürsü &amp; Diplomasi Akışı</text>
+
+  <g filter="url(#shadow)">
+    <rect x="988" y="582" width="368" height="54" rx="11" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.4"/>
+    <rect x="988" y="582" width="6" height="54" rx="3" fill="#B45309"/>
+    <text x="1008" y="605" class="font leaf-title">1. Açılış (60 sn) → GSL (90 sn)</text>
+    <text x="1008" y="623" class="font leaf-sub">Gündem çerçevesini çiz; bilimsel dengeyi vurgula</text>
+
+    <rect x="988" y="648" width="368" height="54" rx="11" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.4"/>
+    <rect x="988" y="648" width="6" height="54" rx="3" fill="#B45309"/>
+    <text x="1008" y="671" class="font leaf-title">2. Modere Önergeler &amp; POI</text>
+    <text x="1008" y="689" class="font leaf-sub">6 hazır önerge • 10 stratejik bilgi talebi sorusu</text>
+
+    <rect x="988" y="714" width="368" height="54" rx="11" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.4"/>
+    <rect x="988" y="714" width="6" height="54" rx="3" fill="#B45309"/>
+    <text x="1008" y="737" class="font leaf-title">3. Bloklaşma &amp; 10 Operatif Madde</text>
+    <text x="1008" y="755" class="font leaf-sub">UNESCO/UNICEF + Gizlilik + Açık Kaynak koalisyonu</text>
+
+    <rect x="988" y="780" width="368" height="54" rx="11" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.4"/>
+    <rect x="988" y="780" width="6" height="54" rx="3" fill="#B45309"/>
+    <text x="1008" y="803" class="font leaf-title">4. Savunma, Değişiklik &amp; Oylama</text>
+    <text x="1008" y="821" class="font leaf-sub">Dostane değişikliklerle uzlaşma ve geniş destek</text>
+  </g>
+
+  <!-- ==================== FOOTER BAR ==================== -->
+  <rect x="0" y="864" width="1400" height="56" fill="#0F172A"/>
+  <rect x="0" y="864" width="1400" height="4" fill="#A31F34"/>
+  <text x="700" y="898" text-anchor="middle" class="font footer-text">Altın Kurallar:  &quot;Biz / Siz&quot; Dili  •  Kaynak Disiplini  •  İnsan Odaklı Müdahale  •  Oturum Görevlisiyle Not İletimi</text>
+</svg>

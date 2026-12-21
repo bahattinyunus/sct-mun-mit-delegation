@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SÇT MUN 2026 — MIT Delegasyonu Delege Dosyası (A4 PDF)</title>
+  <style>
+    :root {
+      --crimson: #A31F34;
+      --crimson-dark: #7A1727;
+      --navy: #0B3C5D;
+      --navy-light: #145A88;
+      --emerald: #1D6F42;
+      --amber: #B45309;
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #CBD5E1;
+      --soft-red: #FEF2F2;
+      --soft-blue: #F0F9FF;
+      --soft-green: #ECFDF5;
+      --soft-amber: #FFFBEB;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    /* Sticky Toolbar (hidden on print) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-bottom: 3px solid var(--crimson);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+    }
+
+    .toolbar-brand {
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toolbar-brand span {
+      background: var(--crimson);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      transition: background 0.15s ease;
+    }
+
+    .nav-links a:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-print { background: var(--crimson); color: #FFFFFF; }
+    .btn-reset { background: #334155; color: #FFFFFF; }
+
+    /* Main Container */
+    .container {
+      max-width: 1080px;
+      margin: 22px auto 48px;
+      padding: 0 18px;
+    }
+
+    /* Hero / Cover */
+    .hero {
+      background: linear-gradient(135deg, var(--crimson-dark) 0%, var(--crimson) 45%, var(--navy) 100%);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 30px 32px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18);
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .hero p.subtitle {
+      font-size: 14px;
+      color: #E2E8F0;
+      max-width: 820px;
+      margin-bottom: 16px;
+    }
+
+    .hero-quote {
+      border-left: 4px solid #FDE68A;
+      padding: 8px 14px;
+      background: rgba(15, 23, 42, 0.25);
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+      font-size: 13.5px;
+      color: #FEF9C3;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .meta-item {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      padding: 9px 12px;
+    }
+
+    .meta-item .label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #CBD5E1;
+      font-weight: 700;
+    }
+
+    .meta-item .val {
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-top: 2px;
+    }
+
+    /* Section Card */
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    h2.sec-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2.sec-title::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 20px;
+      border-radius: 3px;
+      background: var(--crimson);
+    }
+
+    h3.sub-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--crimson-dark);
+      margin: 14px 0 8px;
+    }
+
+    /* Mind Map Image */
+    .mindmap-wrap {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #F8FAFC;
+      padding: 8px;
+    }
+
+    .mindmap-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 12.8px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--navy);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    tr:nth-child(even) td { background: #F8FAFC; }
+
+    /* Pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .pillar {
+      border-radius: 12px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--crimson);
+      background: var(--soft-red);
+      break-inside: avoid;
+    }
+
+    .pillar.navy { border-top-color: var(--navy); background: var(--soft-blue); }
+    .pillar.green { border-top-color: var(--emerald); background: var(--soft-green); }
+
+    .pillar h4 { font-size: 14px; font-weight: 800; margin-bottom: 6px; color: var(--text); }
+    .pillar p { font-size: 12.5px; color: var(--muted); }
+
+    /* Speech Cards */
+    .speech-card {
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--navy);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #FFFFFF;
+      break-inside: avoid;
+    }
+
+    .speech-card.opening { border-left-color: var(--crimson); }
+    .speech-card.closing { border-left-color: var(--emerald); }
+
+    .speech-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .speech-head h4 { font-size: 14px; font-weight: 800; color: var(--text); }
+
+    .time-badge {
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .time-badge.red { background: var(--crimson); }
+    .time-badge.green { background: var(--emerald); }
+
+    .speech-card blockquote {
+      font-size: 13px;
+      color: #1E293B;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+
+    .cue {
+      font-size: 11.8px;
+      background: var(--soft-amber);
+      border: 1px solid #FDE68A;
+      color: #78350F;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    /* Alert Note */
+    .alert {
+      background: var(--soft-red);
+      border: 1px solid #FECACA;
+      border-left: 5px solid var(--crimson);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 12.8px;
+      color: #7F1D1D;
+      margin-bottom: 14px;
+    }
+
+    .alert.info {
+      background: var(--soft-blue);
+      border-color: #BAE6FD;
+      border-left-color: var(--navy);
+      color: #0C4A6E;
+    }
+
+    /* Lists & Clause Tracking */
+    .clause-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .clause-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #F8FAFC;
+      font-size: 12.8px;
+      break-inside: avoid;
+    }
+
+    .clause-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--crimson);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .preamb-list {
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+      font-size: 12.8px;
+      color: #1E293B;
+    }
+
+    .poi-list {
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+      font-size: 12.8px;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .note-box {
+      border: 1px dashed #64748B;
+      border-radius: 10px;
+      padding: 11px 13px;
+      background: #F8FAFC;
+      font-size: 12.4px;
+      break-inside: avoid;
+    }
+
+    .note-box .note-title {
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .note-box .note-meta {
+      font-size: 11.4px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #FFFFFF;
+      font-size: 12.6px;
+      cursor: pointer;
+      break-inside: avoid;
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 2px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    .check-item.done {
+      background: var(--soft-green);
+      border-color: #6EE7B7;
+      color: #065F46;
+      text-decoration: line-through;
+    }
+
+    .motions-list {
+      display: grid;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .motion-item {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--amber);
+      border-radius: 8px;
+      padding: 8px 12px;
+      background: var(--soft-amber);
+      font-size: 12.5px;
+      break-inside: avoid;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .pillars-grid, .notes-grid, .checklist-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 22px; }
+    }
+
+    /* A4 Print Optimization */
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
+    @media print {
+      body { background: #FFFFFF; font-size: 10.5pt; line-height: 1.42; }
+      .toolbar { display: none !important; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .hero {
+        box-shadow: none;
+        border-radius: 10px;
+        padding: 18px 20px;
+        margin-bottom: 12px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      section.card {
+        box-shadow: none;
+        border: 1px solid #94A3B8;
+        border-radius: 8px;
+        padding: 14px 16px;
+        margin-bottom: 12px;
+      }
+      .page-break { page-break-before: always; break-before: page; }
+      .pillar, .speech-card, .clause-item, .note-box, .check-item, .motion-item, tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Toolbar (Hidden on Print) -->
+  <nav class="toolbar" aria-label="Hızlı erişim çubuğu">
+    <div class="toolbar-brand">
+      🛡️ sct-mun-mit-delegation <span>SÇT MUN 2026</span>
+    </div>
+    <div class="nav-links">
+      <a href="#harita">Zihin Haritası</a>
+      <a href="#sutunlar">Politika</a>
+      <a href="#konusmalar">Konuşmalar</a>
+      <a href="#savunma">Savunma &amp; POI</a>
+      <a href="#taslak">Karar Taslağı</a>
+      <a href="#usul">Usul</a>
+      <a href="#notlar">Notlar</a>
+      <a href="#kontrol">Kontrol Listesi</a>
+    </div>
+    <div class="actions">
+      <button class="btn btn-reset" type="button" onclick="resetProgress()">Kutuları Sıfırla</button>
+      <button class="btn btn-print" type="button" onclick="window.print()">PDF Olarak Yazdır (A4)</button>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- COVER / HERO -->
+    <header class="hero">
+      <div class="hero-eyebrow">Resmi Çevrimdışı Delege Dosyası • A4 Yazdırılabilir</div>
+      <h1>Massachusetts Institute of Technology (MIT) Delegasyonu</h1>
+      <p class="subtitle">
+        <strong>Gündem:</strong> Okullarda Şiddet, Suç ve Güvenlik Krizleri: Eğitim Ortamlarının Korunması İçin Uluslararası Yönerge Hazırlanması
+      </p>
+      <div class="hero-quote">
+        “Güvenlik ile özgürlük arasında bilimsel bir denge kurmak hepimizin sorumluluğudur.”
+      </div>
+      <div class="meta-grid">
+        <div class="meta-item">
+          <div class="label">Etkinlik</div>
+          <div class="val">SÇT MUN 2026</div>
+        </div>
+        <div class="meta-item">
+          <div class="label">Tarih / Saat</div>
+          <div class="val">21 Aralık 2026 / 10.00 – 17.30</div>
+        </div>
+        <div class="meta-item">
+          <div class="label">Konum</div>
+          <div class="val">Tunçalp Kongre Merkezi / Hacettepe Üni.</div>
+        </div>
+        <div class="meta-item">
+          <div class="label">Çalışma Dili &amp; Kıyafet</div>
+          <div class="val">Türkçe (“biz / siz”) • Business Formal</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MIND MAP -->
+    <section class="card" id="harita">
+      <h2 class="sec-title">Stratejik Zihin Haritası</h2>
+      <div class="mindmap-wrap">
+        <img src="./assets/mit_mun_zihin_haritasi.svg" alt="MIT Delegasyonu Stratejik Zihin Haritası">
+      </div>
+    </section>
+
+    <!-- PILLARS & RED LINES -->
+    <section class="card" id="sutunlar">
+      <h2 class="sec-title">Üç Temel Politika Sütunu ve Kırmızı Çizgiler</h2>
+      <div class="pillars-grid">
+        <div class="pillar">
+          <h4>1. Etik Teknoloji ve Erken Uyarı</h4>
+          <p>Öğrenci mahremiyetini ihlal etmeden, anonimleştirilmiş verilerle çalışan ve bağımsız akademik denetime açık <strong>Privacy-First</strong> erken uyarı modelleri.</p>
+        </div>
+        <div class="pillar navy">
+          <h4>2. Siber Güvenlik ve Dijital Okuryazarlık</h4>
+          <p>Çevrim içi zorbalık, oltalama, nefret söylemi ve manipülasyona karşı teknik güvenlik standartları, güvenli bildirim ve uygulamalı eğitim modülleri.</p>
+        </div>
+        <div class="pillar green">
+          <h4>3. Bilimsel İş Birliği ve Açık Erişim</h4>
+          <p>Ekonomik imkânları kısıtlı ve kırsal okullara ücretsiz ulaştırılan açık kaynaklı (<strong>open-source</strong>) araçlar, çevrimdışı kılavuzlar ve üniversite–okul ağı.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-title">Müzakere Pusulası: Kırmızı Çizgiler vs. Esneklik Alanları</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%;">Eksen</th>
+            <th style="width:40%;">Kırmızı Çizgi (Reddettiklerimiz)</th>
+            <th style="width:40%;">Esneklik Alanı (Uzlaşabileceğimiz)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Gözetim &amp; Mahremiyet</strong></td>
+            <td>Yüz tanıma, kitlesel biyometrik izleme ve izinsiz fişleme.</td>
+            <td>Ulusal veri koruma yasalarına uyumlu yerel anonim barındırma.</td>
+          </tr>
+          <tr>
+            <td><strong>Algoritmik Şeffaflık</strong></td>
+            <td>Kara kutu yapay zekâ ve otomatik disiplin cezaları.</td>
+            <td>Ulusal/bölgesel bağımsız akademik kurullar ve esnek rapor takvimi.</td>
+          </tr>
+          <tr>
+            <td><strong>Lisans &amp; Erişim</strong></td>
+            <td>Kapalı kaynaklı, yüksek lisans maliyetli tekelci yazılımlar.</td>
+            <td>Açık kaynak çekirdek üzerine yerel entegrasyon ortaklıkları.</td>
+          </tr>
+          <tr>
+            <td><strong>Müdahale Modeli</strong></td>
+            <td>Öğretmen ve rehberliği dışlayan salt cezalandırıcı sistemler.</td>
+            <td>Düşük altyapılı okullar için basılı ve çevrimdışı hibrit kılavuzlar.</td>
+          </tr>
+          <tr>
+            <td><strong>Egemenlik &amp; Katılım</strong></td>
+            <td>Verilerin zorunlu olarak tek küresel havuza aktarılması.</td>
+            <td>Gönüllü katılım ve aşamalı bölgesel pilot uygulamalar.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SPEECHES -->
+    <section class="card page-break" id="konusmalar">
+      <h2 class="sec-title">Kürsü Konuşma Metinleri ve Hafıza Kartları</h2>
+      <div class="alert">
+        <strong>Altın Kural:</strong> Konuşmalarda kesinlikle <em>“ben / sen”</em> değil, <strong>“biz / siz”</strong> dili kullanılır. Yapay zekâdan doğrudan metin okumak yasaktır; hafıza kartlarıyla doğal göz teması kurularak sunulmalıdır.
+      </div>
+
+      <div class="speech-card opening">
+        <div class="speech-head">
+          <h4>1. Açılış Konuşması</h4>
+          <span class="time-badge red">60 Saniye</span>
+        </div>
+        <blockquote>
+          “Sayın Divan, değerli delegeler, Eğitim kurumları, yalnızca bilginin aktarıldığı binalar değil; insanlığın geleceğini şekillendiren güvenli ekosistemlerdir. Ancak bugün okullarda ve kampüslerde yaşanan şiddet, suç ve siber güvenlik krizleri, geleneksel ve tepkisel yöntemlerin artık yetersiz kaldığını açıkça göstermektedir. Massachusetts Institute of Technology olarak bizler, bu soruna bilimsel veri, etik teknoloji ve insan odaklı tasarımla yaklaşmayı savunuyoruz. Okulları korku ve katı gözetim ortamına çevirmek yerine; öğrenci mahremiyetini koruyan erken uyarı sistemleri, dijital okuryazarlık ve kanıt temelli kriz yönetimi modelleri geliştirmeliyiz. Komitede her öğrencinin güvenle öğrenebileceği bir uluslararası yönerge oluşturmak için tüm delegasyonlarla bilimsel ve yapıcı iş birliğine açık olduğumuzu belirtir, saygılarımızı sunarız.”
+        </blockquote>
+        <div class="cue">Hafıza Kartı: Güvenli ekosistem → Tepkisel yöntemler yetersiz → Bilimsel veri + etik teknoloji + insan odaklı tasarım → Gözetim değil mahremiyet → İş birliği çağrısı</div>
+      </div>
+
+      <div class="speech-card">
+        <div class="speech-head">
+          <h4>2. Genel Konuşmacı Listesi (GSL) Konuşması</h4>
+          <span class="time-badge">90 Saniye</span>
+        </div>
+        <blockquote>
+          “Sayın Divan, değerli delegeler, Okullarda şiddet ve suç krizlerini kalıcı biçimde azaltmak istiyorsak önce doğru veriye ve doğru analize ihtiyacımız var. Bugün pek çok eğitim kurumu, kriz yaşandıktan sonra tepki vermekte; ancak risk faktörlerini önceden tespit edecek bilimsel altyapıdan yoksun kalmaktadır. Öte yandan dijital mecralarda artan siber zorbalık ve manipülasyon, fiziksel şiddeti doğrudan tetikleyen bir unsura dönüşmüştür. Bizler, MIT delegasyonu olarak, teknolojiyi bir baskı veya gözetim aracı olarak değil; eğitim ortamlarını koruyan şeffaf ve etik bir kalkan olarak kullanmayı öneriyoruz. Anonimleştirilmiş verilerle çalışan erken uyarı sistemleri, psikososyal destek birimlerine zamanında müdahale imkânı tanır. Ayrıca üniversitelerin ve araştırma merkezlerinin geliştireceği açık kaynaklı dijital güvenlik araçları, ekonomik imkânları kısıtlı okulların da erişimine sunulmalıdır. Güvenlik ile özgürlük arasında bilimsel bir denge kurmak hepimizin sorumluluğudur. Kalan süremizi Divana devrediyoruz.”
+        </blockquote>
+        <div class="cue">Hafıza Kartı: Doğru veri → Tepkisellik vs. erken tespit → Siber zorbalık tetikleyicisi → Etik kalkan → Anonim veri + psikososyal destek → Açık kaynak → Bilimsel denge + süre devri</div>
+      </div>
+
+      <div class="speech-card">
+        <div class="speech-head">
+          <h4>3A. Modere — Siber Zorbalık ve Çevrim İçi Manipülasyon</h4>
+          <span class="time-badge">45–60 Saniye</span>
+        </div>
+        <blockquote>
+          “Okul duvarları artık dijital dünyanın sınırlarını durdurmamaktadır. Çevrim içi zorbalık, nefret söylemi ve manipülasyon; öğrencilerin güven duygusunu aşındırmakta ve fiziksel çatışmalara zemin hazırlamaktadır. Bizler bu soruna yalnızca yasaklarla değil, önleyici eğitim ve kimliği koruyan güvenli bildirim hatlarıyla yaklaşmalıyız.”
+        </blockquote>
+        <div class="cue">Hafıza Kartı: Dijital sınır yok → Yasak değil eğitim → Uygulamalı modül + güvenli bildirim</div>
+      </div>
+
+      <div class="speech-card">
+        <div class="speech-head">
+          <h4>3B. Modere — Etik Yapay Zekâ ve Öğrenci Mahremiyeti</h4>
+          <span class="time-badge">45–60 Saniye</span>
+        </div>
+        <blockquote>
+          “Güvenlik adına öğrencilerin sürekli izlenmesi güven iklimini ortadan kaldırır. Bizler yüz tanıma ve kitlesel gözetim uygulamalarına açıkça karşıyız. Yapay zekâ araçları ancak anonimleştirilmiş verilerle ve bağımsız akademik denetim altında çalışmalıdır; algoritmalar yalnızca erken sinyal üretir, müdahale daima eğitimli uzmanlara aittir.”
+        </blockquote>
+        <div class="cue">Hafıza Kartı: Gözetim = güven kaybı → Yüz tanımaya hayır → Anonim + denetim → İnsan onayı</div>
+      </div>
+
+      <div class="speech-card">
+        <div class="speech-head">
+          <h4>3C. Modere — Açık Kaynak ve Eğitimde Fırsat Eşitliği</h4>
+          <span class="time-badge">45–60 Saniye</span>
+        </div>
+        <blockquote>
+          “Güvenli eğitim ortamı yalnızca yüksek bütçeli okulların ayrıcalığı olmamalıdır. Kapalı ve yüksek lisans maliyetli yazılımlar eşitsizliği derinleştirir. Üniversite konsorsiyumlarıyla geliştirilen açık kaynaklı erken uyarı araçlarının ve çevrimdışı hibrit kılavuzların tüm okullara ücretsiz sunulmasını savunuyoruz.”
+        </blockquote>
+        <div class="cue">Hafıza Kartı: Ayrıcalık değil hak → Kapalı lisans = eşitsizlik → Open-source + çevrimdışı hibrit</div>
+      </div>
+
+      <div class="speech-card">
+        <div class="speech-head">
+          <h4>3D. Modere — Psikososyal Destek ve Öğretmen Eğitimi</h4>
+          <span class="time-badge">45–60 Saniye</span>
+        </div>
+        <blockquote>
+          “Hiçbir yazılım, kriz anında öğrencinin güvenle konuşabileceği eğitimli bir yetişkinin yerini tutamaz. Araştırma üniversiteleri ile yerel okullar arasında yıllık kriz simülasyonları ve rehberlik çalıştayları kurulması, hem önlemede hem de kriz sonrası iyileşmede dayanıklılık sağlar.”
+        </blockquote>
+        <div class="cue">Hafıza Kartı: Yazılım ≠ insan → Rehberlik + öğretmen eğitimi → Üniversite–okul ağı</div>
+      </div>
+
+      <div class="speech-card closing">
+        <div class="speech-head">
+          <h4>4. Karar Taslağı Savunma ve Kapanış Konuşması</h4>
+          <span class="time-badge green">60 Saniye</span>
+        </div>
+        <blockquote>
+          “Sayın Divan, değerli delegeler, Gün boyunca yürüttüğümüz müzakereler güvenlik ile özgürlüğün birbirini dışlamadığını göstermiştir. Masadaki bu karar taslağı; kitlesel gözetimi reddeden etik yapay zekâ standartlarını, açık kaynaklı erken uyarı araçlarını, güvenli bildirim kanallarını, dijital okuryazarlığı ve insan odaklı psikososyal desteği tek bir dengeli çerçevede birleştirmektedir. Gönüllü katılım, yerel mevzuata uyum ve çevrimdışı hibrit protokollerle her okulun uygulayabileceği bu yönergeye destek vermenizi rica ediyor, saygılarımızı sunuyoruz.”
+        </blockquote>
+        <div class="cue">Hafıza Kartı: Güvenlik + özgürlük → 4 ana ayak → Gönüllü + yerel + hibrit → Destek çağrısı</div>
+      </div>
+    </section>
+
+    <!-- DEFENSE MATRIX & POI -->
+    <section class="card page-break" id="savunma">
+      <h2 class="sec-title">Olası İtirazlar, Savunma Matrisi (9 Başlık) ve POI Bankası</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%;">Konu / Başlık</th>
+            <th style="width:36%;">MIT Pozisyonu</th>
+            <th style="width:44%;">Hazır Savunma Yanıtı</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Veri Gizliliği &amp; Gözetim</strong></td>
+            <td>Yüz tanıma ve kitlesel izlemeye karşıyız; tüm analizler anonim olmalıdır.</td>
+            <td>“Biz gözetimi değil, anonimleştirilmiş ve bağımsız denetime açık erken uyarı protokollerini savunuyoruz; mahremiyet ihlaline biz de karşıyız.”</td>
+          </tr>
+          <tr>
+            <td><strong>Bütçe &amp; Eşitsizlik</strong></td>
+            <td>Güvenlik teknolojileri açık kaynak modeliyle tüm dünyaya ulaştırılmalıdır.</td>
+            <td>“Çözümümüz yüksek lisans ücretli kapalı yazılımlar değil; üniversite konsorsiyumlarıyla geliştirilen açık kaynaklı ve ölçeklenebilir modüllerdir.”</td>
+          </tr>
+          <tr>
+            <td><strong>Psikososyal Destek</strong></td>
+            <td>Teknoloji tek başına çözüm değildir; insan odaklı destekle bütünleşmelidir.</td>
+            <td>“Teknoloji sadece erken sinyal üretir; müdahalenin merkezinde her zaman eğitimli öğretmenler ve psikososyal destek birimleri yer almalıdır.”</td>
+          </tr>
+          <tr>
+            <td><strong>Algoritmik Önyargı</strong></td>
+            <td>Yapay zekâ araçları şeffaf ve denetlenebilir olmalıdır.</td>
+            <td>“Algoritmik önyargıları önlemek için tüm sistemler bağımsız akademik denetime ve yıllık etki raporlamasına açık olmalıdır.”</td>
+          </tr>
+          <tr>
+            <td><strong>Ulusal Egemenlik</strong></td>
+            <td>Yönerge devletlerin veri ve eğitim egemenliğini ihlal etmemelidir.</td>
+            <td>“Platform zorunlu merkezi havuz değildir; gönüllü katılımla ve yerel veri koruma mevzuatına tam uyumla işletilir.”</td>
+          </tr>
+          <tr>
+            <td><strong>Kırsal / Çevrimdışı Okullar</strong></td>
+            <td>Altyapısı kısıtlı okullar kapsam dışında kalamaz.</td>
+            <td>“Modelimiz düşük altyapılı okullar için çevrimdışı kriz kılavuzları ve basılı eğitim modüllerini de içerir.”</td>
+          </tr>
+          <tr>
+            <td><strong>Ani Fiziksel Şiddet</strong></td>
+            <td>Önleme, acil durum protokollerini ortadan kaldırmaz.</td>
+            <td>“Ani olaylar için üniversite–okul iş birliğiyle güncellenen düzenli acil müdahale simülasyonları öneriyoruz.”</td>
+          </tr>
+          <tr>
+            <td><strong>Öğretmen İş Yükü</strong></td>
+            <td>Protokoller bürokrasiyi değil desteği artırmalıdır.</td>
+            <td>“Modelimiz ek evrak yükü getirmek için değil, kriz sürecini sadeleştirip rehberlik desteğine hızlı erişim sağlamak için tasarlanmıştır.”</td>
+          </tr>
+          <tr>
+            <td><strong>Siber Saldırı Riski</strong></td>
+            <td>Güvenlik platformları saldırı hedefi olmamalıdır.</td>
+            <td>“Veri minimizasyonu, şifreleme ve açık kaynak güvenlik denetimleriyle saldırı yüzeyi en aza indirilir.”</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub-title">Karşı Delegasyonlara Yöneltilecek 10 Stratejik Bilgi Talebi (POI)</h3>
+      <ol class="poi-list">
+        <li>Önerdiğiniz sistemlerin öğrenci mahremiyetini ihlal etmemesini hangi bağımsız denetimle güvence altına alacaksınız?</li>
+        <li>Algoritmik önyargı veya hatalı risk etiketlemesini önlemek için şeffaflık ve yıllık etki raporu öngörüyor musunuz?</li>
+        <li>Toplanan verilerin siber saldırıya uğramasını engellemek için hangi veri minimizasyonu ilkelerini benimsiyorsunuz?</li>
+        <li>Hatalı biçimde “riskli” etiketlenen bir öğrenci için itiraz ve insan onaylı düzeltme mekanizmanız nedir?</li>
+        <li>Bütçesi sınırlı okullar, yüksek maliyetli kapalı yazılımlarınıza nasıl eşit biçimde erişebilecektir?</li>
+        <li>İnternet ve donanım kısıtı olan kırsal okullar için çevrimdışı ve uygulanabilir bir karşılığınız var mıdır?</li>
+        <li>İlk alım sonrasındaki yazılım lisansı ve bakım maliyetlerinin sürdürülebilirliğini nasıl sağlayacaksınız?</li>
+        <li>Öğretmen eğitimi ve psikososyal destek kapasitesini karar taslağınızda nasıl konumlandırıyorsunuz?</li>
+        <li>Çevrim içi zorbalığı fiziksel şiddete dönüşmeden tespit edebilecek hangi önleyici mekanizmaları öngörüyorsunuz?</li>
+        <li>Yönergenizin ulusal veri koruma yasalarıyla çelişmeden uygulanması için hangi gönüllülük güvencelerini sunuyorsunuz?</li>
+      </ol>
+    </section>
+
+    <!-- DRAFT RESOLUTION -->
+    <section class="card page-break" id="taslak">
+      <h2 class="sec-title">Karar Taslağı Paketi (8 Giriş + 10 Operatif Madde)</h2>
+      <div class="alert info">
+        <strong>Yazım Kuralı:</strong> Giriş maddeleri <strong>virgül (,)</strong> ile, operatif maddeler <strong>noktalı virgül (;)</strong> ile ve son operatif madde <strong>nokta (.)</strong> ile biter. Aşağıdaki kutucukları komitede taslağa dâhil edilen maddeleri takip etmek için işaretleyebilirsiniz.
+      </div>
+
+      <h3 class="sub-title">Hazır Giriş (Preambulatory) Maddeleri</h3>
+      <ul class="preamb-list">
+        <li><em>BM Çocuk Haklarına Dair Sözleşme’nin</em> güvenli eğitim ve mahremiyet ilkelerini <em>hatırlatarak</em>,</li>
+        <li><em>Güvenli Okullar Bildirgesi</em> ile UNESCO ve UNICEF’in önleyici rehber çalışmalarını <em>not ederek</em>,</li>
+        <li><em>UNESCO’nun 2021 tarihli Yapay Zekâ Etiği Tavsiye Kararı’ndaki</em> şeffaflık ve insan gözetimi ilkelerini <em>teyit ederek</em>,</li>
+        <li>Fiziksel şiddet ile çevrim içi zorbalık arasındaki bağlantıdan <em>derin endişe duyarak</em>,</li>
+        <li>Kitlesel gözetim ve izinsiz fişlemenin okul güven iklimini zedeleyebileceğini <em>vurgulayarak</em>,</li>
+        <li>Yüksek maliyetli güvenlik araçlarının eğitim eşitsizliğini derinleştirdiğinin <em>farkında olarak</em>,</li>
+        <li>Eşit erişimde açık bilim ve açık kaynak iş birliğinin belirleyici rolünü <em>kabul ederek</em>,</li>
+        <li>Kalıcı güvenliğin öğretmen ve psikososyal destek merkezli yaklaşımla sağlanabileceğinin <em>bilincinde olarak</em>,</li>
+      </ul>
+
+      <h3 class="sub-title">Hazır Operatif Maddeler (Taslak Takip Kutulu)</h3>
+      <ul class="clause-list">
+        <li class="clause-item"><input type="checkbox" id="op1" data-store="op1"><label for="op1"><strong>1. Açık Kaynaklı Güvenli Okul Veri Platformu:</strong> BM ve araştırma kurumları iş birliğiyle ücretsiz, anonimleştirilmiş ve açık kaynaklı bir raporlama ve erken uyarı platformunun kurulmasını <strong>önerir</strong>;</label></li>
+        <li class="clause-item"><input type="checkbox" id="op2" data-store="op2"><label for="op2"><strong>2. Etik Yapay Zeka ve Mahremiyet Standardı:</strong> Kitlesel gözetimi ve yüz tanımayı yasaklayan, algoritmik şeffaflığı zorunlu kılan uluslararası etik standartlara tabi tutulmayı <strong>teşvik eder</strong>;</label></li>
+        <li class="clause-item"><input type="checkbox" id="op3" data-store="op3"><label for="op3"><strong>3. Dijital Okuryazarlık ve Siber Güvenlik Müfredatı:</strong> Ortaöğretim ve yükseköğretimde uygulamalı dijital okuryazarlık ve siber güvenlik eğitim modüllerinin yaygınlaştırılmasını <strong>talep eder</strong>;</label></li>
+        <li class="clause-item"><input type="checkbox" id="op4" data-store="op4"><label for="op4"><strong>4. Üniversite–Okul Kriz Yönetimi İş Birliği Ağı:</strong> Yıllık kriz yönetimi simülasyonları, psikososyal destek ve güvenli kampüs çalıştayları düzenlenmesini <strong>destekler</strong>;</label></li>
+        <li class="clause-item"><input type="checkbox" id="op5" data-store="op5"><label for="op5"><strong>5. Bağımsız Etik Denetim ve Yıllık Etki Raporlaması:</strong> Algoritmik önyargı ve mahremiyet risklerine karşı bağımsız akademik denetim ve yıllık şeffaf etki raporlarını <strong>tavsiye eder</strong>;</label></li>
+        <li class="clause-item"><input type="checkbox" id="op6" data-store="op6"><label for="op6"><strong>6. Düşük Altyapılı Okullar İçin Hibrit Protokoller:</strong> İnternet ve donanımı sınırlı okullar için basılı ve çevrimdışı uygulanabilir kriz kılavuzları hazırlanmasına <strong>çağrıda bulunur</strong>;</label></li>
+        <li class="clause-item"><input type="checkbox" id="op7" data-store="op7"><label for="op7"><strong>7. Gönüllü Katılım ve Pilot Uygulama Mekanizması:</strong> Ulusal mevzuata uyum temelinde gönüllü katılım ve farklı sosyoekonomik bölgelerde aşamalı pilot uygulamaları <strong>kararlaştırır</strong>;</label></li>
+        <li class="clause-item"><input type="checkbox" id="op8" data-store="op8"><label for="op8"><strong>8. Güvenli ve Anonim Öğrenci Bildirim Kanalları:</strong> Misilleme korkusu olmadan destekleyici yönlendirme sunan güvenli başvuru mekanizmalarının kurulmasını <strong>teşvik eder</strong>;</label></li>
+        <li class="clause-item"><input type="checkbox" id="op9" data-store="op9"><label for="op9"><strong>9. Veri Güvenliği ve Siber Olay Müdahale Protokolü:</strong> Veri minimizasyonu, şifreleme ve siber sızıntılara karşı standart acil müdahale protokolü geliştirilmesini <strong>önerir</strong>;</label></li>
+        <li class="clause-item"><input type="checkbox" id="op10" data-store="op10"><label for="op10"><strong>10. Çok Paydaşlı İzleme ve Güncelleme Çerçevesi:</strong> Bakanlık, üniversite, öğretmen, rehberlik ve öğrenci temsilcileriyle yönergenin periyodik güncellenmesini <strong>destekler</strong>.</label></li>
+      </ul>
+    </section>
+
+    <!-- PROCEDURE & MOTIONS -->
+    <section class="card" id="usul">
+      <h2 class="sec-title">Hızlı Usul, Önerge ve Komut Rehberi</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%;">Komut / Aşama</th>
+            <th style="width:45%;">Kürsüde Söylenecek Hazır İfade</th>
+            <th style="width:33%;">Kritik Kural</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Yoklama (1. Oturum)</strong></td>
+            <td>“Mevcut” veya “Mevcut ve Oy Kullanacak”</td>
+            <td>“Mevcut ve Oy Kullanacak” çekimser hakkını kaldırır.</td>
+          </tr>
+          <tr>
+            <td><strong>Modere Oturum</strong></td>
+            <td>“10 dk toplam, her konuşmacı 45 sn olacak şekilde [Alt Konu] başlıklı önerge sunmak istiyoruz.”</td>
+            <td>Placard kaldır, “ÖNERGE” de, söz bekle.</td>
+          </tr>
+          <tr>
+            <td><strong>Serbest Müzakere</strong></td>
+            <td>“15 dakikalık bir serbest müzakere önergesi sunuyoruz.”</td>
+            <td>Bloklaşma ve taslak yazımı içindir; alt konu gerekmez.</td>
+          </tr>
+          <tr>
+            <td><strong>Süre Devri (GSL)</strong></td>
+            <td>“Kalan süremizi Divana / sorulara / [Ülke] delegasyonuna devrediyoruz.”</td>
+            <td>Yalnızca GSL konuşmasında kullanılır.</td>
+          </tr>
+          <tr>
+            <td><strong>Ayrıcalık / Usul İhlali</strong></td>
+            <td>“Ayrıcalık Talebi: Konuşmacıyı duyamıyoruz.” / “Usul İhlali Bildirimi”</td>
+            <td>Acil fiziksel sorunda veya prosedür hatasında bölebilirsin.</td>
+          </tr>
+          <tr>
+            <td><strong>Değişiklik Önergesi</strong></td>
+            <td>“Karar taslağının [X.] maddesinin değiştirilmesi için önerge sunmak istiyoruz.”</td>
+            <td>Gerekçe ve yeni metni açıkça belirt.</td>
+          </tr>
+          <tr>
+            <td><strong>Bilgi Talebi (POI)</strong></td>
+            <td>“Bilgi Talebi: Konuşmacıya kısa bir soru yöneltmek istiyoruz.”</td>
+            <td>Konuşmacı / Divan kabul ederse sorulur.</td>
+          </tr>
+          <tr>
+            <td><strong>Usul Hakkında Soru</strong></td>
+            <td>“Usul hakkında bir sorumuz var: Şu anki prosedürü açıklayabilir misiniz?”</td>
+            <td>Divan’a yöneltilir; konuşmacıyı bölmez.</td>
+          </tr>
+          <tr>
+            <td><strong>Cevap Hakkı</strong></td>
+            <td>“Doğrudan ifadeler nedeniyle cevap hakkı talep ediyoruz.”</td>
+            <td>İtibar/kurum iddialarında Divan onayıyla.</td>
+          </tr>
+          <tr>
+            <td><strong>Oylamaya Geçiş</strong></td>
+            <td>“Tartışmayı kapatıp karar taslağını oylamaya geçme önergesi sunuyoruz.”</td>
+            <td>Blok hazırken verilir; nitelikli çoğunluk gerekebilir.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub-title">MIT’in 6 Hazır Modere Oturum Önergesi</h3>
+      <div class="motions-list">
+        <div class="motion-item"><strong>1. (10 dk / 45 sn):</strong> “Okullarda Etik Yapay Zekâ ve Öğrenci Mahremiyetinin Korunması”</div>
+        <div class="motion-item"><strong>2. (9 dk / 45 sn):</strong> “Siber Zorbalık ve Çevrim İçi Manipülasyonla Önleyici Mücadele”</div>
+        <div class="motion-item"><strong>3. (12 dk / 60 sn):</strong> “Açık Kaynaklı Güvenlik Araçları ve Düşük Bütçeli Okulların Erişimi”</div>
+        <div class="motion-item"><strong>4. (10 dk / 50 sn):</strong> “Öğretmen Eğitimi, Psikososyal Destek ve Üniversite–Okul Kriz Ağı”</div>
+        <div class="motion-item"><strong>5. (8 dk / 40 sn):</strong> “Okullarda Anonim Bildirim Kanalları ve Siber Olay Müdahale Protokolleri”</div>
+        <div class="motion-item"><strong>6. (10 dk / 45 sn):</strong> “Düşük Altyapılı Okullar İçin Hibrit Modeller ve Yerel Mevzuata Uyum”</div>
+      </div>
+    </section>
+
+    <!-- DIPLOMATIC NOTES -->
+    <section class="card page-break" id="notlar">
+      <h2 class="sec-title">Diplomatik Not Şablonları (6 Senaryo)</h2>
+      <div class="notes-grid">
+        <div class="note-box">
+          <div class="note-title">1. Genel İş Birliği Notu</div>
+          <div class="note-meta">Gönderen: MIT → Alıcı: [UNESCO / UNICEF / Ülke]</div>
+          “Sayın delege, okullarda şiddet ve siber zorbalığın önlenmesi için açık kaynaklı erken uyarı sistemleri ve dijital okuryazarlık üzerine ortak bir karar taslağı hazırlamak istiyoruz. Bir sonraki serbest müzakerede iş birliğine açık mısınız?”
+        </div>
+        <div class="note-box">
+          <div class="note-title">2. Blok Daveti Notu</div>
+          <div class="note-meta">Gönderen: MIT → Alıcı: [Müttefik Delegasyon]</div>
+          “Konuşmanızda vurguladığınız [gizlilik / eşitlik / rehberlik] ilkesi çerçevemizle örtüşüyor. Bir sonraki serbest müzakerede çalışma kâğıdımızı birleştirip ortak madde yazmak ister misiniz?”
+        </div>
+        <div class="note-box">
+          <div class="note-title">3. İtiraz Giderme / Uzlaşma</div>
+          <div class="note-meta">Gönderen: MIT → Alıcı: [Çekincesi Olan Delegasyon]</div>
+          “[Yerel mevzuat / çevrimdışı erişim / denetim] konusundaki hassasiyetinizi önemsiyoruz. Çekincenizi giderecek ek bir güvence cümlesini birlikte kaleme almayı öneriyoruz; uygun musunuz?”
+        </div>
+        <div class="note-box">
+          <div class="note-title">4. Dostane Değişiklik (Friendly)</div>
+          <div class="note-meta">Gönderen: MIT → Alıcı: [Ana Sunucu]</div>
+          “Taslağınızın [X.] maddesini güçlü buluyoruz. Kapsayıcılığı artırmak adına ‘[kısa ek ifade]’ ibaresinin dostane değişiklik olarak eklenmesi konusunda görüşünüzü almak isteriz.”
+        </div>
+        <div class="note-box">
+          <div class="note-title">5. İmza Sahipliği (Signatory)</div>
+          <div class="note-meta">Gönderen: MIT → Alıcı: [Kararsız Delegasyon]</div>
+          “Taslağımız gönüllü katılım ve mahremiyet önceliklidir. Metnin komitede tartışılabilmesi için yalnızca imza sahibi (signatory) olarak destek verir misiniz?”
+        </div>
+        <div class="note-box">
+          <div class="note-title">6. Kriz Sonrası Koordinasyon</div>
+          <div class="note-meta">Gönderen: MIT → Alıcı: [Blok Müttefikleri]</div>
+          “Yeni kriz güncellemesine karşı Madde 9 (Siber Olay Müdahale) ve Madde 6 (Çevrimdışı Protokol) ekseninde ortak bir ek madde sunmayı öneriyoruz. Bir sonraki oturumda ortak önerge verelim mi?”
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKLIST -->
+    <section class="card" id="kontrol">
+      <h2 class="sec-title">Konferans Günü Kontrol Listesi</h2>
+      <div class="checklist-grid">
+        <label class="check-item"><input type="checkbox" data-store="chk1"><span><strong>Kıyafet (Business Formal):</strong> Takım elbise/blazer, klasik gömlek, resmi ayakkabı. (Kot/tişört/spor yasak.)</span></label>
+        <label class="check-item"><input type="checkbox" data-store="chk2"><span><strong>Ekipman:</strong> Placard, not kâğıtları, kalemler ve bu dosyanın A4 PDF çıktısı.</span></label>
+        <label class="check-item"><input type="checkbox" data-store="chk3"><span><strong>Hitap Dili:</strong> Tüm konuşmalarda yalnızca “biz / siz” kullanımı (“ben / sen” yok).</span></label>
+        <label class="check-item"><input type="checkbox" data-store="chk4"><span><strong>Doğal Sunum:</strong> Yapay zekâdan doğrudan okumamak; hafıza kartlarıyla göz teması.</span></label>
+        <label class="check-item"><input type="checkbox" data-store="chk5"><span><strong>Kaynak Disiplini:</strong> Kaynağı belirsiz veya doğrulanmamış istatistik paylaşmamak.</span></label>
+        <label class="check-item"><input type="checkbox" data-store="chk6"><span><strong>Not İletimi:</strong> Mesajları elden uzatmamak; daima oturum görevlisiyle iletmek.</span></label>
+        <label class="check-item"><input type="checkbox" data-store="chk7"><span><strong>Kırmızı Çizgi Kontrolü:</strong> Desteklenen maddelerde yüz tanıma/gözetim/kapalı tekel yok.</span></label>
+        <label class="check-item"><input type="checkbox" data-store="chk8"><span><strong>Gossip Box:</strong> Saygı çerçevesinde eğlence alanını değerlendirmek.</span></label>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <strong>sct-mun-mit-delegation</strong> • MIT License • Eğitim ve akademik simülasyon (MUN) amaçlıdır; MIT’in resmi kurumsal beyanı niteliği taşımaz.
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      const prefix = "sct_mun_mit_2026_";
+      const boxes = document.querySelectorAll("input[type='checkbox'][data-store]");
+
+      function syncVisual(cb) {
+        const label = cb.closest(".check-item");
+        if (label) {
+          label.classList.toggle("done", cb.checked);
+        }
+      }
+
+      boxes.forEach((cb) => {
+        const key = prefix + cb.dataset.store;
+        try {
+          if (localStorage.getItem(key) === "1") {
+            cb.checked = true;
+          }
+        } catch (e) {}
+        syncVisual(cb);
+
+        cb.addEventListener("change", () => {
+          syncVisual(cb);
+          try {
+            localStorage.setItem(key, cb.checked ? "1" : "0");
+          } catch (e) {}
+        });
+      });
+
+      window.resetProgress = function () {
+        boxes.forEach((cb) => {
+          cb.checked = false;
+          syncVisual(cb);
+          try {
+            localStorage.removeItem(prefix + cb.dataset.store);
+          } catch (e) {}
+        });
+      };
+    })();
+  </script>
+</body>
+</html>
