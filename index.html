@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIT Delegasyonu — SÇT MUN 2026 Canlı Komite Komuta Merkezi</title>
+  <style>
+    :root {
+      --crimson: #A31F34;
+      --crimson-dark: #7A1727;
+      --navy: #0B3C5D;
+      --navy-light: #145A88;
+      --emerald: #1D6F42;
+      --amber: #B45309;
+      --danger: #DC2626;
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+      --surface-alt: #F8FAFC;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #CBD5E1;
+      --soft-red: #FEF2F2;
+      --soft-blue: #EFF6FF;
+      --soft-green: #ECFDF5;
+      --soft-amber: #FFFBEB;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0B1220;
+      --surface: #111B2E;
+      --surface-alt: #17233B;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --border: #263554;
+      --soft-red: #2F151D;
+      --soft-blue: #10253D;
+      --soft-green: #0F2920;
+      --soft-amber: #2C210D;
+      --shadow: 0 6px 18px rgba(0, 0, 0, 0.40);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(90deg, #07283F 0%, #0B3C5D 55%, #7A1727 100%);
+      color: #FFFFFF;
+      border-bottom: 3px solid var(--crimson);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--crimson);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand h1 { font-size: 16px; font-weight: 800; line-height: 1.2; }
+    .brand p { font-size: 11.5px; color: #E2E8F0; }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-link, .theme-btn {
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.10);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .top-link:hover, .theme-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .top-link.primary { background: var(--crimson); border-color: rgba(255,255,255,0.4); }
+
+    /* Tabs */
+    .tabs-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tabs-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 18px;
+      display: flex;
+      overflow-x: auto;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 13px 14px;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      color: var(--crimson);
+      border-bottom-color: var(--crimson);
+    }
+
+    html[data-theme="dark"] .tab-btn.active {
+      color: #FDA4AF;
+      border-bottom-color: #FDA4AF;
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1260px;
+      margin: 20px auto 48px;
+      padding: 0 18px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .grid-even {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      font-size: 16.5px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+
+    .card h3 {
+      font-size: 13.5px;
+      font-weight: 800;
+      margin: 14px 0 8px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--crimson); color: #FFFFFF; }
+    .btn-navy { background: var(--navy); color: #FFFFFF; }
+    .btn-green { background: var(--emerald); color: #FFFFFF; }
+    .btn-ghost {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-danger-sm {
+      background: var(--soft-red);
+      color: var(--crimson);
+      border: 1px solid #FCA5A5;
+      padding: 4px 8px;
+      font-size: 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    input[type="text"]:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--navy-light);
+      outline-offset: 1px;
+    }
+
+    label.field-lbl {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+      margin-top: 10px;
+    }
+
+    /* Timer */
+    .timer-ring-wrap {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      margin: 12px auto 16px;
+      display: grid;
+      place-items: center;
+    }
+
+    .timer-ring-wrap svg {
+      position: absolute;
+      inset: 0;
+      width: 220px;
+      height: 220px;
+      transform: rotate(-90deg);
+    }
+
+    .timer-display {
+      text-align: center;
+      z-index: 2;
+    }
+
+    .timer-time {
+      font-size: 46px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .timer-state {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .preset-btn {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preset-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .timer-controls {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sound-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    /* Speech Coach */
+    .coach-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .coach-body {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--crimson);
+      border-radius: 10px;
+      padding: 18px;
+      font-size: 15px;
+      line-height: 1.72;
+      white-space: pre-line;
+    }
+
+    .cue-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: var(--soft-amber);
+      border: 1px solid #FDE68A;
+      color: #78350F;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    html[data-theme="dark"] .cue-box { color: #FDE68A; border-color: #92400E; }
+
+    /* KPI Counters */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .kpi {
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      text-align: center;
+    }
+
+    .kpi .num { font-size: 26px; font-weight: 900; line-height: 1.1; }
+    .kpi .lbl { font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 3px; text-transform: uppercase; }
+    .kpi.ally .num { color: var(--emerald); }
+    .kpi.sig .num { color: var(--navy-light); }
+    .kpi.und .num { color: var(--amber); }
+    .kpi.opp .num { color: var(--crimson); }
+
+    .add-form {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1.6fr auto;
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: end;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .b-ally { background: var(--soft-green); color: var(--emerald); border: 1px solid #6EE7B7; }
+    .b-sig { background: var(--soft-blue); color: var(--navy-light); border: 1px solid #93C5FD; }
+    .b-und { background: var(--soft-amber); color: var(--amber); border: 1px solid #FCD34D; }
+    .b-opp { background: var(--soft-red); color: var(--crimson); border: 1px solid #FCA5A5; }
+
+    /* Note Slip Preview */
+    .note-slip {
+      border: 2px dashed var(--muted);
+      border-radius: 12px;
+      padding: 20px;
+      background: var(--surface-alt);
+      min-height: 220px;
+    }
+    .note-slip .slip-head {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--crimson);
+    }
+    .note-slip .slip-meta { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+    .note-slip .slip-body { font-size: 14.5px; line-height: 1.65; }
+
+    /* Resolution Builder */
+    .clause-pick {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      margin-bottom: 7px;
+      font-size: 12.6px;
+      cursor: pointer;
+    }
+    .clause-pick input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--crimson); flex-shrink: 0; }
+
+    .preview-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12.2px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      max-height: 540px;
+      overflow-y: auto;
+    }
+
+    /* Search Bank */
+    .search-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .search-bar input { flex: 1; min-width: 220px; }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .pill-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill-btn.active { background: var(--crimson); color: #FFFFFF; border-color: var(--crimson); }
+
+    .kb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 12px;
+    }
+    .kb-card {
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 10px;
+      padding: 13px 14px;
+      background: var(--surface-alt);
+    }
+    .kb-card.poi { border-top-color: var(--amber); }
+    .kb-card.kriz { border-top-color: var(--crimson); }
+    .kb-card.sozluk { border-top-color: var(--emerald); }
+    .kb-cat {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .kb-title { font-size: 13.8px; font-weight: 800; margin-bottom: 5px; }
+    .kb-desc { font-size: 12.6px; color: var(--muted); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border-left: 4px solid var(--emerald);
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 920px) {
+      .grid-2, .grid-even { grid-template-columns: 1fr; }
+      .add-form { grid-template-columns: 1fr; }
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Note Slip Print Mode */
+    @media print {
+      .topbar, .tabs-bar, footer, .no-print { display: none !important; }
+      body { background: #FFFFFF; color: #000000; }
+      .tab-panel { display: none !important; }
+      .tab-panel.print-target { display: block !important; }
+      .note-slip { border: 2px solid #000000; background: #FFFFFF; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">MIT</div>
+        <div>
+          <h1>Canlı Komite Komuta Merkezi</h1>
+          <p>SÇT MUN 2026 • Okullarda Şiddet, Suç ve Güvenlik Krizleri • %100 Çevrimdışı</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="top-link" href="./assets/mit_mun_zihin_haritasi.svg" target="_blank">Zihin Haritası</a>
+        <a class="top-link" href="./assets/privacy-first-architecture.svg" target="_blank">Teknik Mimari</a>
+        <a class="top-link primary" href="./sct_mun_mit_hazirlik.html">A4 PDF Dosyası</a>
+        <button class="theme-btn" type="button" id="themeBtn" onclick="toggleTheme()">Koyu Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-bar" aria-label="Komuta merkezi sekmeleri">
+    <div class="tabs-inner">
+      <button class="tab-btn active" type="button" data-tab="timer">1. Kürsü Zamanlayıcısı &amp; Konuşma Koçu</button>
+      <button class="tab-btn" type="button" data-tab="bloc">2. Canlı Blok &amp; Koalisyon Takipçisi</button>
+      <button class="tab-btn" type="button" data-tab="notes">3. Diplomatik Not Üreticisi</button>
+      <button class="tab-btn" type="button" data-tab="draft">4. Karar Taslağı Oluşturucu</button>
+      <button class="tab-btn" type="button" data-tab="search">5. Anlık Arama (Savunma • POI • Kriz • Sözlük)</button>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- TAB 1: TIMER & SPEECH COACH -->
+    <section class="tab-panel active" id="tab-timer">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Kürsü Zamanlayıcısı</h2>
+          <div class="presets">
+            <button class="preset-btn" type="button" data-sec="45">45 sn (Modere)</button>
+            <button class="preset-btn active" type="button" data-sec="60">60 sn (Açılış)</button>
+            <button class="preset-btn" type="button" data-sec="90">90 sn (GSL)</button>
+            <button class="preset-btn" type="button" data-sec="600">10 dk (Toplam)</button>
+            <button class="preset-btn" type="button" data-sec="900">15 dk (Serbest)</button>
+          </div>
+
+          <div class="timer-ring-wrap">
+            <svg viewBox="0 0 220 220">
+              <circle cx="110" cy="110" r="98" fill="none" stroke="var(--border)" stroke-width="12"></circle>
+              <circle id="progressRing" cx="110" cy="110" r="98" fill="none" stroke="var(--emerald)" stroke-width="12"
+                stroke-linecap="round" stroke-dasharray="615.75" stroke-dashoffset="0"></circle>
+            </svg>
+            <div class="timer-display">
+              <div class="timer-time" id="timerTime">01:00</div>
+              <div class="timer-state" id="timerState">Hazır</div>
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button class="btn btn-green" type="button" id="startBtn" onclick="startPauseTimer()">Başlat</button>
+            <button class="btn btn-ghost" type="button" onclick="resetTimer()">Sıfırla</button>
+          </div>
+
+          <label class="sound-toggle">
+            <input type="checkbox" id="soundToggle" checked>
+            Süre bittiğinde hafif uyarı sesi çal (Web Audio)
+          </label>
+        </div>
+
+        <div class="card">
+          <div class="coach-toolbar">
+            <div style="flex:1; min-width:220px;">
+              <select id="speechSelect" aria-label="Konuşma seçin"></select>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-navy" type="button" id="cueToggleBtn" onclick="toggleCueOnly()">Sadece Hafıza Kartı</button>
+              <button class="btn btn-ghost" type="button" onclick="copyCurrentSpeech()">Metni Kopyala</button>
+            </div>
+          </div>
+          <div id="speechMeta" style="font-size:12px; color:var(--muted); margin-bottom:8px; font-weight:700;"></div>
+          <div id="speechFull" class="coach-body"></div>
+          <div id="speechCue" class="cue-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LIVE BLOC TRACKER -->
+    <section class="tab-panel" id="tab-bloc">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+          <h2 style="margin:0;">Canlı Blok &amp; Koalisyon Takipçisi</h2>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-navy" type="button" onclick="copyBlocMarkdown()">Markdown Özet Kopyala</button>
+            <button class="btn btn-ghost" type="button" onclick="resetBlocSample()">Örnek Listeye Dön</button>
+          </div>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi ally"><div class="num" id="kpiAlly">0</div><div class="lbl">Sponsor / Müttefik</div></div>
+          <div class="kpi sig"><div class="num" id="kpiSig">0</div><div class="lbl">İmza Sahibi / Potansiyel</div></div>
+          <div class="kpi und"><div class="num" id="kpiUnd">0</div><div class="lbl">Kararsız</div></div>
+          <div class="kpi opp"><div class="num" id="kpiOpp">0</div><div class="lbl">Karşıt</div></div>
+        </div>
+
+        <form class="add-form" id="blocForm">
+          <div>
+            <label class="field-lbl" for="delName">Delegasyon Adı</label>
+            <input type="text" id="delName" placeholder="Örn: UNESCO, Ülke X" required>
+          </div>
+          <div>
+            <label class="field-lbl" for="delStatus">Konum / Durum</label>
+            <select id="delStatus">
+              <option value="ally">Sponsor / Müttefik</option>
+              <option value="sig">İmza Sahibi / Potansiyel</option>
+              <option value="und">Kararsız</option>
+              <option value="opp">Karşıt</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-lbl" for="delNote">Kısa Not / Ortak Madde</label>
+            <input type="text" id="delNote" placeholder="Örn: Veri gizliliği hassasiyeti (Madde 2)">
+          </div>
+          <div>
+            <button class="btn btn-primary" type="submit">Ekle</button>
+          </div>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Delegasyon</th>
+                <th style="width:210px;">Durum</th>
+                <th>Not / Stratejik Hedef</th>
+                <th style="width:90px;">İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="blocBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: DIPLOMATIC NOTE GENERATOR -->
+    <section class="tab-panel" id="tab-notes">
+      <div class="grid-even">
+        <div class="card no-print">
+          <h2>Diplomatik Not Üreticisi</h2>
+          <label class="field-lbl" for="noteTpl">Not Senaryosu</label>
+          <select id="noteTpl">
+            <option value="coop">1. Genel İş Birliği Notu</option>
+            <option value="bloc">2. Ortak Taslak / Blok Daveti</option>
+            <option value="compromise">3. İtiraz Giderme / Uzlaşma Notu</option>
+            <option value="friendly">4. Dostane Değişiklik Önergesi (Friendly)</option>
+            <option value="signatory">5. İmza Sahipliği (Signatory) Toplama</option>
+            <option value="crisis">6. Kriz Sonrası Hızlı Koordinasyon</option>
+          </select>
+
+          <label class="field-lbl" for="noteTo">Alıcı Delegasyon</label>
+          <input type="text" id="noteTo" value="UNESCO Delegasyonu">
+
+          <label class="field-lbl" for="noteTopic">Konu / Madde / İfade</label>
+          <input type="text" id="noteTopic" value="açık kaynaklı erken uyarı ve öğrenci mahremiyeti">
+
+          <label class="field-lbl" for="noteClause">İlgili Madde No (opsiyonel)</label>
+          <input type="text" id="noteClause" value="Madde 2">
+
+          <div style="display:flex; gap:8px; margin-top:16px; flex-wrap:wrap;">
+            <button class="btn btn-primary" type="button" onclick="copyNote()">Panoya Kopyala</button>
+            <button class="btn btn-navy" type="button" onclick="printNoteSlip()">Not Fişi Yazdır</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="no-print">Canlı Not Önizlemesi</h2>
+          <div class="note-slip" id="noteSlip">
+            <div class="slip-head">
+              <span>SÇT MUN 2026 — DİPLOMATİK NOT</span>
+              <span>Oturum Görevlisi ile İletilir</span>
+            </div>
+            <div class="slip-meta" id="noteMetaPreview"></div>
+            <div class="slip-body" id="noteBodyPreview"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: INTERACTIVE DRAFT RESOLUTION BUILDER -->
+    <section class="tab-panel" id="tab-draft">
+      <div class="grid-even">
+        <div class="card">
+          <h2>Karar Taslağı Bileşenleri</h2>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+            <div>
+              <label class="field-lbl" for="drSponsors" style="margin-top:0;">Ana Sunucular (Sponsors)</label>
+              <input type="text" id="drSponsors" value="MIT, UNESCO">
+            </div>
+            <div>
+              <label class="field-lbl" for="drSignatories" style="margin-top:0;">İmza Sahipleri (Signatories)</label>
+              <input type="text" id="drSignatories" value="UNICEF, Destekleyen Delegasyonlar">
+            </div>
+          </div>
+
+          <h3>Giriş Maddeleri (Preambulatory)</h3>
+          <div id="preambPicks"></div>
+
+          <h3>Operatif Maddeler (Operative)</h3>
+          <div id="opPicks"></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <h2 style="margin:0;">Canlı Taslak Önizlemesi</h2>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-navy" type="button" onclick="copyDraft()">Kopyala</button>
+              <button class="btn btn-green" type="button" onclick="downloadDraftMd()">.md İndir</button>
+            </div>
+          </div>
+          <div class="preview-box" id="draftPreview"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: INSTANT SEARCH KNOWLEDGE BASE -->
+    <section class="tab-panel" id="tab-search">
+      <div class="card">
+        <h2>Anlık Arama: Savunma, POI, Kriz ve MUN Sözlüğü</h2>
+        <div class="search-bar">
+          <input type="text" id="kbSearch" placeholder="Ara... (ör. yüz tanıma, bütçe, poi, sızıntı, yield, quorum)">
+          <span id="kbCount" style="align-self:center; font-size:12.5px; font-weight:700; color:var(--muted);"></span>
+        </div>
+        <div class="filter-pills">
+          <button class="pill-btn active" type="button" data-cat="all">Tümü</button>
+          <button class="pill-btn" type="button" data-cat="savunma">Savunma Matrisi (9)</button>
+          <button class="pill-btn" type="button" data-cat="poi">POI Soruları (10)</button>
+          <button class="pill-btn" type="button" data-cat="kriz">Kriz Senaryoları (4)</button>
+          <button class="pill-btn" type="button" data-cat="sozluk">MUN Sözlüğü (26)</button>
+        </div>
+        <div class="kb-grid" id="kbGrid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>sct-mun-mit-delegation</strong> • MIT License • Eğitim ve akademik simülasyon (Model United Nations) amaçlıdır; MIT’in resmi kurumsal beyanı değildir.
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_THEME = "mit_mun_theme_v3";
+      const STORAGE_BLOC = "mit_mun_bloc_v3";
+
+      const SPEECHES = [
+        {
+          id: "opening",
+          title: "Açılış Konuşması",
+          sec: 60,
+          cue: "Güvenli ekosistem → Tepkisel yöntemler yetersiz → Bilimsel veri + etik teknoloji + insan odaklı tasarım → Gözetim değil mahremiyet → İş birliği çağrısı",
+          text: "Sayın Divan, değerli delegeler,\n\nEğitim kurumları, yalnızca bilginin aktarıldığı binalar değil; insanlığın geleceğini şekillendiren güvenli ekosistemlerdir. Ancak bugün okullarda ve kampüslerde yaşanan şiddet, suç ve siber güvenlik krizleri, geleneksel ve tepkisel yöntemlerin artık yetersiz kaldığını açıkça göstermektedir.\n\nMassachusetts Institute of Technology olarak bizler, bu soruna bilimsel veri, etik teknoloji ve insan odaklı tasarımla yaklaşmayı savunuyoruz. Okulları korku ve katı gözetim ortamına çevirmek yerine; öğrenci mahremiyetini koruyan erken uyarı sistemleri, dijital okuryazarlık ve kanıt temelli kriz yönetimi modelleri geliştirmeliyiz.\n\nKomitede her öğrencinin güvenle öğrenebileceği bir uluslararası yönerge oluşturmak için tüm delegasyonlarla bilimsel ve yapıcı iş birliğine açık olduğumuzu belirtir, saygılarımızı sunarız."
+        },
+        {
+          id: "gsl",
+          title: "Genel Konuşmacı Listesi (GSL)",
+          sec: 90,
+          cue: "Doğru veri → Tepkisellik vs. erken tespit → Siber zorbalık tetikleyicisi → Etik kalkan → Anonim veri + psikososyal destek → Açık kaynak → Bilimsel denge + süre devri",
+          text: "Sayın Divan, değerli delegeler,\n\nOkullarda şiddet ve suç krizlerini kalıcı biçimde azaltmak istiyorsak önce doğru veriye ve doğru analize ihtiyacımız var. Bugün pek çok eğitim kurumu, kriz yaşandıktan sonra tepki vermekte; ancak risk faktörlerini önceden tespit edecek bilimsel altyapıdan yoksun kalmaktadır. Öte yandan dijital mecralarda artan siber zorbalık ve manipülasyon, fiziksel şiddeti doğrudan tetikleyen bir unsura dönüşmüştür.\n\nBizler, MIT delegasyonu olarak, teknolojiyi bir baskı veya gözetim aracı olarak değil; eğitim ortamlarını koruyan şeffaf ve etik bir kalkan olarak kullanmayı öneriyoruz. Anonimleştirilmiş verilerle çalışan erken uyarı sistemleri, psikososyal destek birimlerine zamanında müdahale imkânı tanır. Ayrıca üniversitelerin ve araştırma merkezlerinin geliştireceği açık kaynaklı dijital güvenlik araçları, ekonomik imkânları kısıtlı okulların da erişimine sunulmalıdır.\n\nGüvenlik ile özgürlük arasında bilimsel bir denge kurmak hepimizin sorumluluğudur. Kalan süremizi Divana devrediyoruz."
+        },
+        {
+          id: "mod-cyber",
+          title: "Modere 1: Siber Zorbalık ve Manipülasyon",
+          sec: 45,
+          cue: "Okul duvarları yetersiz → Çevrim içi = fiziksel etki → Yasak değil eğitim → Uygulamalı modül + güvenli bildirim",
+          text: "Sayın Divan, değerli delegeler,\n\nOkul duvarları artık dijital dünyanın sınırlarını durdurmamaktadır. Çevrim içi zorbalık, nefret söylemi ve manipülasyon; öğrencilerin okul içindeki güven duygusunu doğrudan aşındırmakta ve fiziksel çatışmalara zemin hazırlamaktadır. Bizler bu soruna yalnızca yasaklarla değil, önleyici eğitim ve güvenli bildirim kanallarıyla yaklaşmalıyız. MIT delegasyonu olarak; uygulamalı dijital okuryazarlık modüllerinin ve kimliği koruyan güvenli raporlama hatlarının yönergeye dâhil edilmesini öneriyoruz."
+        },
+        {
+          id: "mod-ai",
+          title: "Modere 2: Etik Yapay Zekâ ve Mahremiyet",
+          sec: 45,
+          cue: "Sürekli izleme = güven kaybı → Yüz tanımaya hayır → Anonim veri + bağımsız denetim → Algoritma = sinyal, uzman = karar",
+          text: "Sayın Divan, değerli delegeler,\n\nGüvenlik adına öğrencilerin sürekli izlenmesi, eğitim ortamının temelindeki güven iklimini ortadan kaldırır. Bizler yüz tanıma ve kitlesel gözetim uygulamalarına açıkça karşıyız. Yapay zekâ araçları ancak anonimleştirilmiş verilerle, şeffaf biçimde ve bağımsız akademik denetim altında çalıştığında güvenilir kabul edilebilir. Algoritmalar yalnızca erken sinyal üretir; son karar daima eğitimli öğretmenlere ve psikososyal destek uzmanlarına aittir."
+        },
+        {
+          id: "mod-oss",
+          title: "Modere 3: Açık Kaynak ve Fırsat Eşitliği",
+          sec: 60,
+          cue: "Güvenlik ayrıcalık değil → Kapalı lisans = eşitsizlik → Open-source + üniversite konsorsiyumu → Açık kod = şeffaflık",
+          text: "Sayın Divan, değerli delegeler,\n\nGüvenli bir eğitim ortamı yalnızca yüksek bütçeli okulların ayrıcalığı olmamalıdır. Kapalı kaynaklı ve yüksek lisans maliyetli güvenlik yazılımları, kaynakları sınırlı bölgelerdeki okulları korumak yerine eşitsizliği derinleştirmektedir. MIT delegasyonu olarak; üniversite konsorsiyumları ve uluslararası kuruluşların katkısıyla geliştirilecek açık kaynaklı erken uyarı, kriz simülasyonu ve eğitim modüllerinin tüm okullara ücretsiz sunulmasını savunuyoruz."
+        },
+        {
+          id: "mod-psy",
+          title: "Modere 4: Psikososyal Destek ve Öğretmen Eğitimi",
+          sec: 45,
+          cue: "Yazılım ≠ insan teması → Psikososyal destek + öğretmen eğitimi → Üniversite–okul simülasyon ağı",
+          text: "Sayın Divan, değerli delegeler,\n\nHiçbir yazılım veya teknik protokol, kriz anında bir öğrencinin güvenle konuşabileceği eğitimli bir yetişkinin yerini tutamaz. Araştırma üniversiteleri ile yerel okullar arasında yıllık kriz simülasyonları ve rehberlik çalıştayları kurulmasını öneriyoruz. Böylece okullarımız hem önlemede hem de kriz sonrası iyileşmede dayanıklı hâle gelecektir."
+        },
+        {
+          id: "mod-sov",
+          title: "Modere 5: Ulusal Egemenlik ve Yerel Uyum",
+          sec: 45,
+          cue: "Yerel mevzuata saygı → Merkezi zorunlu havuz yok → Gönüllü katılım + yerel barındırma",
+          text: "Sayın Divan, değerli delegeler,\n\nKalıcı bir uluslararası yönerge, devletlerin eğitim politikalarına ve veri koruma mevzuatlarına saygı duyduğu ölçüde uygulanabilir olur. Bizler verilerin tek bir küresel merkeze zorla aktarılmasını öngörmüyoruz. Önerdiğimiz açık kaynaklı model gönüllülük esasına dayalıdır ve her ülkenin kendi yasal sınırları içinde yerel olarak barındırılabilir."
+        },
+        {
+          id: "mod-rural",
+          title: "Modere 6: Kırsal ve Çevrimdışı Hibrit Modeller",
+          sec: 45,
+          cue: "Altyapı farkı ≠ hak farkı → Kırsal okulları dışlamamak → Basılı + çevrimdışı hibrit kılavuzlar",
+          text: "Sayın Divan, değerli delegeler,\n\nHer okul yüksek hızlı internete veya modern bilgisayar laboratuvarlarına sahip değildir; ancak her öğrenci aynı güvenlik hakkına sahiptir. Yalnızca çevrim içi teknolojilere dayalı bir yönerge kırsal okulları geride bırakır. Bu nedenle açık kaynaklı platformumuzun basılı ve çevrimdışı uygulanabilir kriz kılavuzlarıyla birlikte sunulmasını talep ediyoruz."
+        },
+        {
+          id: "mod-phys",
+          title: "Modere 7: Ani Fiziksel Şiddet ve Simülasyonlar",
+          sec: 45,
+          cue: "Önleme + acil hazırlık → Düzenli tatbikat → Panik yerine bilimsel koordinasyon",
+          text: "Sayın Divan, değerli delegeler,\n\nÖnleyici erken uyarı sistemleri riskleri azaltır; ancak ani gelişen fiziksel krizlere karşı hazır olma zorunluluğunu ortadan kaldırmaz. Güvenlik, yalnızca protokolleri kâğıda yazmakla değil düzenli pratikle inşa edilir. Üniversitelerin uzmanlığıyla desteklenen yıllık acil durum tatbikatlarını öneriyoruz."
+        },
+        {
+          id: "crisis-leak",
+          title: "Kriz 1: Okul Ağı Veri Sızıntısı",
+          sec: 45,
+          cue: "Merkezi veri = risk → Veri minimizasyonu → Sistemi durdur + Madde 9",
+          text: "Sayın Divan, değerli delegeler,\n\nYaşanan veri sızıntısı merkezi ve kimlikli veri depolamanın neden kabul edilemez bir risk olduğunu açıkça göstermiştir. Bizler etkilenen sistemlerin geçici olarak durdurulmasını, kayıtların derhâl kimliksizleştirilmesini ve Madde 9’daki siber olay müdahale protokolünün acilen devreye alınmasını öneriyoruz."
+        },
+        {
+          id: "crisis-cyber",
+          title: "Kriz 2: Viral Siber Zorbalık Sonrası Şiddet",
+          sec: 45,
+          cue: "Dijital = fiziksel → Anonim ihbar + acil rehberlik → Önleyici eğitim",
+          text: "Sayın Divan, değerli delegeler,\n\nDijital bir hedef göstermenin hızla fiziksel şiddete dönüşmesi, çevrim içi dünya ile okul koridoru arasındaki sınırın kalktığını kanıtlamaktadır. Derhâl güvenli anonim bildirim kanalını aktifleştirmeli, mağdur ve tanık öğrenciler için acil psikososyal destek sağlamalı ve uygulamalı dijital okuryazarlık oturumlarını hızlandırmalıyız."
+        },
+        {
+          id: "crisis-face",
+          title: "Kriz 3: Yüz Tanıma Hatalı Fişleme",
+          sec: 45,
+          cue: "Kara kutu riski → Biyometrik izlemeyi durdur → Kayıt sil + bağımsız denetim",
+          text: "Sayın Divan, değerli delegeler,\n\nBizler tam da bu nedenle yüz tanıma ve kara kutu gözetimine baştan beri karşı durduk. Biyometrik gözetim araçlarının okul ortamlarında derhâl askıya alınmasını, hatalı kayıtların silinmesini ve bağımsız akademik önyargı denetiminin zorunlu kılınmasını talep ediyoruz."
+        },
+        {
+          id: "crisis-budget",
+          title: "Kriz 4: Ani Bütçe / Lisans Kesintisi",
+          sec: 45,
+          cue: "Kapalı lisans = kırılganlık → Open-source sigortası → Ücretsiz çevrimdışı dağıtım",
+          text: "Sayın Divan, değerli delegeler,\n\nTicari ve kapalı kaynaklı yazılımlara bağımlılık, bütçe daraldığında okulları bir anda savunmasız bırakmaktadır. Güvenlik hiçbir koşulda bir lisans faturasının insafına terk edilemez. Açık kaynaklı araçlara geçiş takvimini hızlandırmalı ve ücretsiz çevrimdışı kılavuzları ivedilikle dağıtmalıyız."
+        },
+        {
+          id: "closing",
+          title: "Karar Taslağı Savunma ve Kapanış",
+          sec: 60,
+          cue: "Güvenlik + özgürlük → 4 ana ayak → Gönüllü + yerel + hibrit → Destek & teşekkür",
+          text: "Sayın Divan, değerli delegeler,\n\nGün boyunca yürüttüğümüz müzakereler, güvenlik ile özgürlüğün birbirini dışlamadığını ortaya koymuştur. Masadaki bu karar taslağı; kitlesel gözetimi reddeden etik yapay zekâ standartlarını, açık kaynaklı erken uyarı araçlarını, güvenli bildirim kanallarını, dijital okuryazarlığı ve insan odaklı psikososyal desteği tek bir dengeli çerçevede birleştirmektedir.\n\nGönüllü katılım, yerel mevzuata uyum ve çevrimdışı hibrit protokoller sayesinde her okulun uygulayabileceği bu yönergeye destek vermenizi rica ediyor; tüm delegasyonlara yapıcı katkıları için teşekkür ediyoruz."
+        }
+      ];
+
+      const PREAMB_CLAUSES = [
+        "BM Çocuk Haklarına Dair Sözleşme’nin her çocuğun güvenli, şiddetten uzak ve saygın bir ortamda eğitim alma hakkını güvence altına alan ilkelerini hatırlatarak,",
+        "Güvenli Okullar Bildirgesi ile UNESCO ve UNICEF’in okul içi şiddeti, zorbalığı ve dijital riskleri önlemeye yönelik uluslararası rehber çalışmalarını not ederek,",
+        "UNESCO’nun 2021 tarihli Yapay Zekâ Etiği Tavsiye Kararı’nda yer alan insan gözetimi, şeffaflık, ayrımcılık karşıtlığı ve veri mahremiyeti ilkelerini teyit ederek,",
+        "Fiziksel şiddet ile çevrim içi zorbalık, nefret söylemi ve dijital manipülasyon arasındaki bağlantının eğitim ortamlarındaki güven iklimini zayıflattığından derin endişe duyarak,",
+        "Öğrenci verilerinin kitlesel gözetim, biyometrik izleme veya izinsiz fişleme amacıyla kullanılmasının temel hakları ihlal ederek okul içi güven duygusunu zedeleyebileceğini vurgulayarak,",
+        "Teknoloji tabanlı güvenlik araçlarının yalnızca yüksek bütçeli okulların erişimine açık olmasının küresel eğitim eşitliğini derinleştirdiğinin farkında olarak,",
+        "Ekonomik ve teknik imkânları kısıtlı eğitim kurumlarının güvenlik çözümlerine eşit erişiminde açık bilim ve açık kaynaklı iş birliğinin belirleyici rolünü kabul ederek,",
+        "Sürdürülebilir okul güvenliğinin ancak eğitimli öğretmenlerin, psikososyal destek birimlerinin ve çok paydaşlı şeffaf yönetişimin merkezde olduğu insan odaklı bir yaklaşımla sağlanabileceğinin bilincinde olarak,"
+      ];
+
+      const OP_CLAUSES = [
+        "Açık Kaynaklı Güvenli Okul Veri Platformu: BM ve akademik araştırma kurumları iş birliğiyle ücretsiz, kimliksizleştirilmiş ve açık kaynaklı bir raporlama ve erken uyarı platformunun kurulmasını önerir",
+        "Etik Yapay Zekâ ve Mahremiyet Standardı: Eğitim ortamlarında yüz tanımayı ve kitlesel gözetimi yasaklayan, algoritmik şeffaflığı ve insan onayını zorunlu kılan uluslararası etik standartlara tabi tutulmayı teşvik eder",
+        "Dijital Okuryazarlık ve Siber Güvenlik Müfredatı: Ortaöğretim ve yükseköğretimde siber zorbalık ve dijital tehditlere karşı uygulamalı eğitim modüllerinin yaygınlaştırılmasını talep eder",
+        "Üniversite–Okul Kriz Yönetimi İş Birliği Ağı: Araştırma üniversiteleri ile yerel okullar arasında yıllık kriz simülasyonları ve psikososyal destek çalıştayları düzenlenmesini destekler",
+        "Bağımsız Etik Denetim ve Yıllık Etki Raporlaması: Dijital güvenlik araçlarının algoritmik önyargı ve mahremiyet ihlali risklerine karşı bağımsız akademik kurullarca denetlenerek yıllık şeffaf rapor yayımlanmasını tavsiye eder",
+        "Düşük Altyapılı Okullar İçin Hibrit ve Çevrimdışı Protokoller: İnternet veya donanımı sınırlı okullar için basılı ve çevrimdışı uygulanabilir kriz yönetimi kılavuzları hazırlanmasına çağrıda bulunur",
+        "Gönüllü Katılım ve Pilot Uygulama Mekanizması: Ulusal mevzuata uyum temelinde gönüllülük esasını ve farklı sosyoekonomik bölgelerde aşamalı pilot uygulamalar yürütülmesini kararlaştırır",
+        "Güvenli ve Anonim Öğrenci Bildirim Kanalları: Öğrencilerin misilleme korkusu olmadan başvurabileceği, kimliği koruyan ve destekleyici yönlendirme sunan bildirim mekanizmalarının kurulmasını teşvik eder",
+        "Veri Güvenliği ve Siber Olay Müdahale Protokolü: Veri minimizasyonu, şifreleme ve olası siber saldırılara karşı standart acil müdahale protokolünün geliştirilmesini önerir",
+        "Çok Paydaşlı İzleme ve Sürekli Güncelleme Çerçevesi: Bakanlık, üniversite, öğretmen, rehberlik ve öğrenci temsilcilerinden oluşan yapılarla yönergenin periyodik güncellenmesini destekler"
+      ];
+
+      const DEFAULT_BLOC = [
+        { name: "UNESCO", status: "ally", note: "Eğitim, çocuk hakları ve açık kaynak standardı (Madde 1 & 3)" },
+        { name: "UNICEF", status: "sig", note: "Güvenli öğrenme ortamları ve anonim bildirim (Madde 8)" },
+        { name: "Veri Gizliliği & İnsan Hakları Bloğu", status: "ally", note: "Yüz tanıma yasağı ve bağımsız denetim (Madde 2 & 5)" },
+        { name: "Bütçe Hassasiyetli Ülkeler", status: "sig", note: "Lisanssız açık kaynak ve çevrimdışı kılavuz (Madde 6)" },
+        { name: "Egemenlik Odaklı Delegasyonlar", status: "und", note: "Gönüllü katılım ve yerel barındırma güvencesi (Madde 7)" }
+      ];
+
+      const KB_ITEMS = [
+        // 9 Defense items
+        { cat: "savunma", label: "Savunma", title: "Veri Gizliliği & Gözetim", desc: "“Biz gözetimi değil, anonimleştirilmiş ve bağımsız denetime açık erken uyarı protokollerini savunuyoruz; mahremiyet ihlaline biz de karşıyız.”" },
+        { cat: "savunma", label: "Savunma", title: "Bütçe & Eşitsizlik", desc: "“Çözümümüz yüksek lisans ücretli kapalı yazılımlar değil; üniversite konsorsiyumlarıyla geliştirilen açık kaynaklı ve ölçeklenebilir modüllerdir.”" },
+        { cat: "savunma", label: "Savunma", title: "Psikososyal Destek", desc: "“Teknoloji sadece erken sinyal üretir; müdahalenin merkezinde her zaman eğitimli öğretmenler ve psikososyal destek birimleri yer almalıdır.”" },
+        { cat: "savunma", label: "Savunma", title: "Algoritmik Önyargı", desc: "“Algoritmik önyargıları önlemek için tüm sistemler bağımsız akademik denetime ve yıllık etki raporlamasına açık olmalıdır.”" },
+        { cat: "savunma", label: "Savunma", title: "Ulusal Egemenlik & Yerel Hukuk", desc: "“Önerdiğimiz platform zorunlu merkezi havuz değildir; gönüllü katılımla ve yerel veri koruma mevzuatına tam uyumla işletilir.”" },
+        { cat: "savunma", label: "Savunma", title: "Kırsal / Çevrimdışı Okullar", desc: "“Modelimiz düşük altyapılı okullar için çevrimdışı kriz kılavuzları ve basılı eğitim modüllerini de içerir.”" },
+        { cat: "savunma", label: "Savunma", title: "Ani Fiziksel Şiddet / Acil Müdahale", desc: "“Ani olaylar için üniversite–okul iş birliğiyle güncellenen düzenli acil müdahale simülasyonları öneriyoruz.”" },
+        { cat: "savunma", label: "Savunma", title: "Öğretmen İş Yükü & Bürokrasi", desc: "“Modelimiz ek evrak yükü getirmek için değil, kriz sürecini sadeleştirip rehberlik desteğine hızlı erişim sağlamak için tasarlanmıştır.”" },
+        { cat: "savunma", label: "Savunma", title: "Veri İhlali & Siber Saldırı Riski", desc: "“Veri minimizasyonu, uçtan uca şifreleme ve açık kaynaklı güvenlik denetimleriyle saldırı yüzeyi en aza indirilir.”" },
+        // 10 POI questions
+        { cat: "poi", label: "POI • Mahremiyet", title: "POI 1: Bağımsız Denetim", desc: "Önerdiğiniz güvenlik sistemlerinin öğrenci mahremiyetini ihlal etmemesini hangi bağımsız denetim mekanizmasıyla güvence altına alacaksınız?" },
+        { cat: "poi", label: "POI • Mahremiyet", title: "POI 2: Algoritmik Önyargı", desc: "Algoritmik önyargı veya hatalı risk etiketlemelerini önlemek için şeffaflık ve yıllık etki raporlaması öngörüyor musunuz?" },
+        { cat: "poi", label: "POI • Mahremiyet", title: "POI 3: Veri Minimizasyonu", desc: "Toplanan verilerin yetkisiz erişime veya siber saldırıya uğramasını engellemek için hangi veri minimizasyonu ilkelerini benimsiyorsunuz?" },
+        { cat: "poi", label: "POI • Mahremiyet", title: "POI 4: İtiraz Mekanizması", desc: "Bir öğrencinin hatalı biçimde ‘riskli’ etiketlenmesi hâlinde itiraz ve insan onaylı düzeltme mekanizmanız nedir?" },
+        { cat: "poi", label: "POI • Bütçe", title: "POI 5: Eşit Erişim", desc: "Bütçesi sınırlı okulların yüksek maliyetli veya kapalı kaynaklı güvenlik altyapısına nasıl eşit biçimde erişebileceğini açıklayabilir misiniz?" },
+        { cat: "poi", label: "POI • Bütçe", title: "POI 6: Kırsal / Çevrimdışı", desc: "İnternet erişimi veya donanımı yetersiz kırsal okullar için çözümünüzün çevrimdışı ve uygulanabilir bir karşılığı var mıdır?" },
+        { cat: "poi", label: "POI • Bütçe", title: "POI 7: Sürdürülebilirlik", desc: "İlk alım sonrasında ortaya çıkacak yazılım lisansı ve bakım maliyetlerinin sürdürülebilirliğini nasıl sağlayacaksınız?" },
+        { cat: "poi", label: "POI • İnsan Odağı", title: "POI 8: Rehberlik & Öğretmen", desc: "Teknolojik müdahale dışındaki öğretmen eğitimi ve psikososyal destek kapasitesini karar taslağınızda nasıl konumlandırıyorsunuz?" },
+        { cat: "poi", label: "POI • Siber", title: "POI 9: Önleyici Mekanizma", desc: "Çevrim içi zorbalık vakalarını fiziksel şiddete dönüşmeden önce tespit edebilecek hangi önleyici mekanizmaları öngörüyorsunuz?" },
+        { cat: "poi", label: "POI • Egemenlik", title: "POI 10: Yerel Uyum", desc: "Yönergenin ulusal veri koruma yasalarıyla çelişmeden uygulanabilmesi için hangi gönüllülük güvencelerini sunuyorsunuz?" },
+        // 4 Crisis scenarios
+        { cat: "kriz", label: "Kriz Senaryosu", title: "1. Okul Ağı Veri Sızıntısı", desc: "Tepki: Merkezi/kimlikli depolamayı sorgula. Önerge: 8 dk siber olay oturumu. Madde: Madde 9 + geçici askıya alma ve kimliksizleştirme." },
+        { cat: "kriz", label: "Kriz Senaryosu", title: "2. Viral Siber Zorbalık Sonrası Şiddet", desc: "Tepki: Çevrim içi–fiziksel bağı vurgula. Lobi: BM ajanslarıyla notlaş. Madde: Madde 8 (anonim ihbar) + Madde 3 (acil eğitim)." },
+        { cat: "kriz", label: "Kriz Senaryosu", title: "3. Yüz Tanıma Hatalı Fişlemesi", desc: "Tepki: Kırmızı çizgiyi hatırlat. POI: İtiraz/sorumluluk sor. Madde: Biyometrik gözetimin askıya alınması + Madde 2 & 5." },
+        { cat: "kriz", label: "Kriz Senaryosu", title: "4. Ani Bütçe / Lisans Kesintisi", desc: "Tepki: Kapalı lisans kırılganlığını göster. Lobi: Bütçe hassasiyetli ülkeleri topla. Madde: Madde 1 (open-source) + Madde 6 (çevrimdışı)." },
+        // 26 Glossary terms
+        { cat: "sozluk", label: "Sözlük", title: "Divan / Başkanlık (Chair / Dais)", desc: "Oturumu yöneten, söz hakkı veren ve usulü uygulayan yönetim heyeti." },
+        { cat: "sozluk", label: "Sözlük", title: "Placard (Ülke Tabelası)", desc: "Söz almak, önerge vermek ve oy kullanmak için kaldırılan delegasyon kartı." },
+        { cat: "sozluk", label: "Sözlük", title: "Gündem (Agenda)", desc: "Komitenin tartıştığı ana konu başlığı." },
+        { cat: "sozluk", label: "Sözlük", title: "Genel Konuşmacı Listesi (GSL)", desc: "Gündem genelinde konuşmaların yapıldığı ana konuşma sırası." },
+        { cat: "sozluk", label: "Sözlük", title: "Modere Oturum (Moderated Caucus)", desc: "Belirli alt konu, toplam süre ve konuşmacı süresiyle yürütülen oturum." },
+        { cat: "sozluk", label: "Sözlük", title: "Serbest Müzakere (Unmoderated Caucus)", desc: "Bloklaşma ve taslak yazımı için masalardan kalkılan serbest süre." },
+        { cat: "sozluk", label: "Sözlük", title: "Çalışma Kâğıdı (Working Paper)", desc: "Resmi karar taslağı öncesinde hazırlanan ortak fikir metni." },
+        { cat: "sozluk", label: "Sözlük", title: "Karar Taslağı (Draft Resolution)", desc: "Giriş ve operatif maddelerden oluşan, oylanacak resmi belge." },
+        { cat: "sozluk", label: "Sözlük", title: "Giriş Maddesi (Preambulatory Clause)", desc: "Dayanak ve gerekçe sunan, italik başlayıp virgülle biten bölüm." },
+        { cat: "sozluk", label: "Sözlük", title: "Operatif Madde (Operative Clause)", desc: "Somut eylem içeren, noktalı virgülle biten numaralı madde." },
+        { cat: "sozluk", label: "Sözlük", title: "Ana Sunucu (Sponsor)", desc: "Taslağın yazımına öncülük eden ve komitede savunan delegasyon." },
+        { cat: "sozluk", label: "Sözlük", title: "İmza Sahibi (Signatory)", desc: "Taslağın tartışmaya açılmasına onay veren delegasyon." },
+        { cat: "sozluk", label: "Sözlük", title: "Değişiklik Önergesi (Amendment)", desc: "Karar taslağına madde ekleme, çıkarma veya değiştirme önerisi." },
+        { cat: "sozluk", label: "Sözlük", title: "Dostane Değişiklik (Friendly)", desc: "Tüm ana sunucuların onayladığı, oylama gerektirmeyen değişiklik." },
+        { cat: "sozluk", label: "Sözlük", title: "Dostane Olmayan (Unfriendly)", desc: "En az bir ana sunucunun reddettiği, oylama gerektiren değişiklik." },
+        { cat: "sozluk", label: "Sözlük", title: "Bilgi Talebi (POI)", desc: "Konuşmacıya pozisyonuyla ilgili kısa soru yöneltme hakkı." },
+        { cat: "sozluk", label: "Sözlük", title: "Usul İhlali Bildirimi (Point of Order)", desc: "Oturum içi prosedür hatasını Divan'a bildirme komutu." },
+        { cat: "sozluk", label: "Sözlük", title: "Ayrıcalık Talebi (Personal Privilege)", desc: "Ses, sıcaklık veya işitme kaynaklı acil kişisel talep." },
+        { cat: "sozluk", label: "Sözlük", title: "Usul Hakkında Soru (Parliamentary Inquiry)", desc: "Divan'a süreç ve kurallar hakkında sorulan açıklayıcı soru." },
+        { cat: "sozluk", label: "Sözlük", title: "Cevap Hakkı (Right of Reply)", desc: "Doğrudan kurum/ülke itibarına yönelik iddialara yanıt hakkı." },
+        { cat: "sozluk", label: "Sözlük", title: "Süre Devri (Yield)", desc: "GSL konuşmasında kalan süreyi Divana, sorulara veya delegeye devretme." },
+        { cat: "sozluk", label: "Sözlük", title: "Yeter Sayı (Quorum)", desc: "Oturumun veya oylamanın geçerliliği için gereken asgari üye sayısı." },
+        { cat: "sozluk", label: "Sözlük", title: "Yoklamalı Oylama (Roll Call Vote)", desc: "Delegelerin tek tek adlarıyla çağrılarak açık oy kullandığı oylama." },
+        { cat: "sozluk", label: "Sözlük", title: "Madde Bölme (Division of Question)", desc: "Belirli operatif maddelerin ayrılarak tekil oylanması talebi." },
+        { cat: "sozluk", label: "Sözlük", title: "Kriz Güncellemesi (Crisis Update)", desc: "Oturum sırasında komiteye verilen ani gelişme senaryosu." },
+        { cat: "sozluk", label: "Sözlük", title: "Müzakere Notu (Note Passing / Chits)", desc: "Oturum görevlisiyle diğer delegasyonlara iletilen yazılı mesaj." }
+      ];
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function toast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => toast(label + " kopyalandı!")).catch(() => fallbackCopy(text, label));
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          toast(label + " kopyalandı!");
+        } catch (e) {
+          toast("Kopyalama desteklenmedi.");
+        }
+        ta.remove();
+      }
+
+      /* Theme */
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        document.getElementById("themeBtn").textContent = theme === "dark" ? "Açık Tema" : "Koyu Tema";
+        try { localStorage.setItem(STORAGE_THEME, theme); } catch (e) {}
+      }
+      window.toggleTheme = function () {
+        const cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(cur === "dark" ? "light" : "dark");
+      };
+      try {
+        const savedTheme = localStorage.getItem(STORAGE_THEME);
+        if (savedTheme === "dark" || savedTheme === "light") applyTheme(savedTheme);
+      } catch (e) {}
+
+      /* Tabs */
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+        });
+      });
+
+      /* Tab 1: Timer + Speech Coach */
+      const CIRC = 2 * Math.PI * 98;
+      let totalSec = 60;
+      let remainSec = 60;
+      let timerId = null;
+      let cueOnly = false;
+
+      const timerTime = document.getElementById("timerTime");
+      const timerState = document.getElementById("timerState");
+      const progressRing = document.getElementById("progressRing");
+      const startBtn = document.getElementById("startBtn");
+
+      function fmtTime(s) {
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+      }
+
+      function renderTimer() {
+        timerTime.textContent = fmtTime(remainSec);
+        const ratio = totalSec > 0 ? remainSec / totalSec : 0;
+        progressRing.style.strokeDashoffset = String(CIRC * (1 - ratio));
+        if (remainSec <= 5 && remainSec > 0) {
+          progressRing.style.stroke = "var(--danger)";
+        } else if (remainSec <= 15 && remainSec > 0) {
+          progressRing.style.stroke = "var(--amber)";
+        } else if (remainSec === 0) {
+          progressRing.style.stroke = "var(--crimson)";
+        } else {
+          progressRing.style.stroke = "var(--emerald)";
+        }
+      }
+
+      function playChime() {
+        if (!document.getElementById("soundToggle").checked) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(660, ctx.currentTime);
+          osc.frequency.setValueAtTime(880, ctx.currentTime + 0.14);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.46);
+        } catch (e) {}
+      }
+
+      function setPreset(sec) {
+        clearInterval(timerId);
+        timerId = null;
+        totalSec = sec;
+        remainSec = sec;
+        startBtn.textContent = "Başlat";
+        timerState.textContent = "Hazır";
+        document.querySelectorAll(".preset-btn").forEach((b) => {
+          b.classList.toggle("active", Number(b.dataset.sec) === sec);
+        });
+        renderTimer();
+      }
+
+      document.querySelectorAll(".preset-btn").forEach((b) => {
+        b.addEventListener("click", () => setPreset(Number(b.dataset.sec)));
+      });
+
+      window.startPauseTimer = function () {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+          startBtn.textContent = "Devam Et";
+          timerState.textContent = "Duraklatıldı";
+          return;
+        }
+        if (remainSec <= 0) remainSec = totalSec;
+        startBtn.textContent = "Duraklat";
+        timerState.textContent = "Çalışıyor";
+        timerId = setInterval(() => {
+          remainSec -= 1;
+          renderTimer();
+          if (remainSec <= 0) {
+            clearInterval(timerId);
+            timerId = null;
+            startBtn.textContent = "Başlat";
+            timerState.textContent = "Süre Doldu";
+            playChime();
+            toast("Kürsü süresi doldu!");
+          }
+        }, 1000);
+      };
+
+      window.resetTimer = function () { setPreset(totalSec); };
+
+      const speechSelect = document.getElementById("speechSelect");
+      SPEECHES.forEach((sp) => {
+        const opt = document.createElement("option");
+        opt.value = sp.id;
+        opt.textContent = sp.title + " (" + sp.sec + " sn)";
+        speechSelect.appendChild(opt);
+      });
+
+      function renderSpeech() {
+        const sp = SPEECHES.find((x) => x.id === speechSelect.value) || SPEECHES[0];
+        document.getElementById("speechMeta").textContent = "Önerilen süre: " + sp.sec + " saniye • Dil: \"biz / siz\"";
+        const fullEl = document.getElementById("speechFull");
+        fullEl.textContent = sp.text;
+        fullEl.style.display = cueOnly ? "none" : "block";
+        document.getElementById("speechCue").textContent = "Hafıza Kartı (Cue Card): " + sp.cue;
+      }
+
+      speechSelect.addEventListener("change", () => {
+        renderSpeech();
+        const sp = SPEECHES.find((x) => x.id === speechSelect.value);
+        if (sp && !timerId) setPreset(sp.sec);
+      });
+
+      window.toggleCueOnly = function () {
+        cueOnly = !cueOnly;
+        document.getElementById("cueToggleBtn").textContent = cueOnly ? "Tam Metni Göster" : "Sadece Hafıza Kartı";
+        renderSpeech();
+      };
+
+      window.copyCurrentSpeech = function () {
+        const sp = SPEECHES.find((x) => x.id === speechSelect.value) || SPEECHES[0];
+        copyText(sp.text, sp.title);
+      };
+
+      renderTimer();
+      renderSpeech();
+
+      /* Tab 2: Bloc Tracker */
+      const STATUS_LABEL = {
+        ally: ["Sponsor / Müttefik", "b-ally"],
+        sig: ["İmza Sahibi / Potansiyel", "b-sig"],
+        und: ["Kararsız", "b-und"],
+        opp: ["Karşıt", "b-opp"]
+      };
+
+      let blocList = [];
+      try {
+        const raw = localStorage.getItem(STORAGE_BLOC);
+        blocList = raw ? JSON.parse(raw) : DEFAULT_BLOC.slice();
+      } catch (e) {
+        blocList = DEFAULT_BLOC.slice();
+      }
+
+      function saveBloc() {
+        try { localStorage.setItem(STORAGE_BLOC, JSON.stringify(blocList)); } catch (e) {}
+      }
+
+      function renderBloc() {
+        const tbody = document.getElementById("blocBody");
+        const counts = { ally: 0, sig: 0, und: 0, opp: 0 };
+        tbody.innerHTML = "";
+        blocList.forEach((item, idx) => {
+          counts[item.status] = (counts[item.status] || 0) + 1;
+          const tr = document.createElement("tr");
+          const [lbl, cls] = STATUS_LABEL[item.status] || STATUS_LABEL.und;
+          tr.innerHTML =
+            "<td><strong>" + escapeHtml(item.name) + "</strong></td>" +
+            "<td><span class='badge " + cls + "'>" + escapeHtml(lbl) + "</span></td>" +
+            "<td>" + escapeHtml(item.note || "-") + "</td>" +
+            "<td><button class='btn-danger-sm' type='button' data-del='" + idx + "'>Sil</button></td>";
+          tbody.appendChild(tr);
+        });
+        document.getElementById("kpiAlly").textContent = counts.ally;
+        document.getElementById("kpiSig").textContent = counts.sig;
+        document.getElementById("kpiUnd").textContent = counts.und;
+        document.getElementById("kpiOpp").textContent = counts.opp;
+
+        tbody.querySelectorAll("[data-del]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            blocList.splice(Number(btn.dataset.del), 1);
+            saveBloc();
+            renderBloc();
+          });
+        });
+      }
+
+      document.getElementById("blocForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("delName").value.trim();
+        if (!name) return;
+        blocList.push({
+          name,
+          status: document.getElementById("delStatus").value,
+          note: document.getElementById("delNote").value.trim()
+        });
+        document.getElementById("delName").value = "";
+        document.getElementById("delNote").value = "";
+        saveBloc();
+        renderBloc();
+        toast(name + " listeye eklendi.");
+      });
+
+      window.resetBlocSample = function () {
+        blocList = DEFAULT_BLOC.slice();
+        saveBloc();
+        renderBloc();
+        toast("Örnek blok listesi yüklendi.");
+      };
+
+      window.copyBlocMarkdown = function () {
+        const lines = [
+          "### MIT Delegasyonu — Canlı Blok Özeti",
+          "",
+          "| Delegasyon | Durum | Not |",
+          "| :--- | :--- | :--- |"
+        ];
+        blocList.forEach((b) => {
+          const lbl = (STATUS_LABEL[b.status] || STATUS_LABEL.und)[0];
+          lines.push("| " + b.name + " | " + lbl + " | " + (b.note || "-") + " |");
+        });
+        copyText(lines.join("\n"), "Markdown blok özeti");
+      };
+
+      renderBloc();
+
+      /* Tab 3: Diplomatic Note Generator */
+      const NOTE_TPLS = {
+        coop: (to, topic, cl) =>
+          "Sayın delege, okullarda şiddet ve siber zorbalığın önlenmesi için " + topic +
+          " üzerine ortak bir karar taslağı hazırlamak istiyoruz. Bir sonraki serbest müzakerede iş birliğine açık mısınız?",
+        bloc: (to, topic, cl) =>
+          "Sayın delege, konuşmanızda vurguladığınız " + topic +
+          " ilkesi bizim politika çerçevemizle örtüşüyor. Bir sonraki serbest müzakerede çalışma kâğıdımızı birleştirip ortak madde (" + cl + ") yazmak ister misiniz?",
+        compromise: (to, topic, cl) =>
+          "Sayın delege, önerdiğimiz erken uyarı platformuyla ilgili " + topic +
+          " konusundaki hassasiyetinizi önemsiyoruz. Çekincenizi giderecek ek bir güvence cümlesini (" + cl + ") birlikte kaleme almayı öneriyoruz; uygun musunuz?",
+        friendly: (to, topic, cl) =>
+          "Sayın delege, taslağınızın " + cl + " hükmünü güçlü buluyoruz. Kapsayıcılığı artırmak adına '" + topic +
+          "' ibaresinin dostane değişiklik (friendly amendment) olarak eklenmesi konusunda görüşünüzü almak isteriz.",
+        signatory: (to, topic, cl) =>
+          "Sayın delege, taslağımız " + topic +
+          " ekseninde gönüllü ve mahremiyet öncelikli bir çerçeve sunmaktadır. Metnin komitede tartışılabilmesi için yalnızca imza sahibi (signatory) olarak destek verir misiniz?",
+        crisis: (to, topic, cl) =>
+          "Sayın delege, yeni kriz güncellemesine karşı " + cl + " ve " + topic +
+          " ekseninde ortak bir ek madde sunmayı öneriyoruz. Bir sonraki oturumda ortak önerge verelim mi?"
+      };
+
+      function renderNote() {
+        const key = document.getElementById("noteTpl").value;
+        const to = document.getElementById("noteTo").value.trim() || "[Alıcı Delegasyon]";
+        const topic = document.getElementById("noteTopic").value.trim() || "[Konu]";
+        const cl = document.getElementById("noteClause").value.trim() || "ilgili madde";
+        const body = NOTE_TPLS[key](to, topic, cl);
+        document.getElementById("noteMetaPreview").innerHTML =
+          "<strong>Gönderen:</strong> MIT (Massachusetts Institute of Technology) &nbsp;→&nbsp; <strong>Alıcı:</strong> " + escapeHtml(to);
+        document.getElementById("noteBodyPreview").textContent = "“" + body + "”";
+      }
+
+      ["noteTpl", "noteTo", "noteTopic", "noteClause"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", renderNote);
+        document.getElementById(id).addEventListener("change", renderNote);
+      });
+
+      window.copyNote = function () {
+        const to = document.getElementById("noteTo").value.trim() || "[Alıcı Delegasyon]";
+        const body = document.getElementById("noteBodyPreview").textContent;
+        copyText("Gönderen: MIT\nAlıcı: " + to + "\n" + body, "Diplomatik not");
+      };
+
+      window.printNoteSlip = function () {
+        const tab = document.getElementById("tab-notes");
+        tab.classList.add("print-target");
+        window.print();
+        setTimeout(() => tab.classList.remove("print-target"), 300);
+      };
+
+      renderNote();
+
+      /* Tab 4: Interactive Draft Resolution Builder */
+      const preambWrap = document.getElementById("preambPicks");
+      PREAMB_CLAUSES.forEach((txt, i) => {
+        const lbl = document.createElement("label");
+        lbl.className = "clause-pick";
+        lbl.innerHTML = "<input type='checkbox' class='pr-cb' data-idx='" + i + "'" + (i < 6 ? " checked" : "") + "><span>" + escapeHtml(txt) + "</span>";
+        preambWrap.appendChild(lbl);
+      });
+
+      const opWrap = document.getElementById("opPicks");
+      OP_CLAUSES.forEach((txt, i) => {
+        const lbl = document.createElement("label");
+        lbl.className = "clause-pick";
+        lbl.innerHTML = "<input type='checkbox' class='op-cb' data-idx='" + i + "' checked><span><strong>" + (i + 1) + ".</strong> " + escapeHtml(txt) + "</span>";
+        opWrap.appendChild(lbl);
+      });
+
+      function buildDraftText() {
+        const sponsors = document.getElementById("drSponsors").value.trim() || "MIT";
+        const signatories = document.getElementById("drSignatories").value.trim() || "—";
+        const prSelected = Array.from(document.querySelectorAll(".pr-cb:checked")).map((cb) => PREAMB_CLAUSES[Number(cb.dataset.idx)]);
+        const opSelected = Array.from(document.querySelectorAll(".op-cb:checked")).map((cb) => OP_CLAUSES[Number(cb.dataset.idx)]);
+
+        const lines = [
+          "KARAR TASLAĞI 1.1 — SÇT MUN 2026",
+          "Gündem: Okullarda Şiddet, Suç ve Güvenlik Krizleri: Eğitim Ortamlarının Korunması İçin Uluslararası Yönerge Hazırlanması",
+          "Ana Sunucular (Sponsors): " + sponsors,
+          "İmza Sahipleri (Signatories): " + signatories,
+          "",
+          "Komite,",
+          ""
+        ];
+
+        prSelected.forEach((p) => lines.push(p));
+        lines.push("");
+        opSelected.forEach((o, idx) => {
+          const end = idx === opSelected.length - 1 ? "." : ";";
+          lines.push((idx + 1) + ". " + o + end);
+        });
+        return lines.join("\n");
+      }
+
+      function renderDraft() {
+        document.getElementById("draftPreview").textContent = buildDraftText();
+      }
+
+      document.querySelectorAll(".pr-cb, .op-cb").forEach((cb) => cb.addEventListener("change", renderDraft));
+      document.getElementById("drSponsors").addEventListener("input", renderDraft);
+      document.getElementById("drSignatories").addEventListener("input", renderDraft);
+
+      window.copyDraft = function () {
+        copyText(buildDraftText(), "Karar taslağı");
+      };
+
+      window.downloadDraftMd = function () {
+        const md = "# Karar Taslağı — SÇT MUN 2026\n\n```text\n" + buildDraftText() + "\n```\n";
+        const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "sct-mun-2026-draft-resolution.md";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        toast(".md dosyası indirildi!");
+      };
+
+      renderDraft();
+
+      /* Tab 5: Instant Search Knowledge Base */
+      let activeCat = "all";
+
+      function renderKB() {
+        const q = document.getElementById("kbSearch").value.trim().toLocaleLowerCase("tr");
+        const grid = document.getElementById("kbGrid");
+        const filtered = KB_ITEMS.filter((item) => {
+          if (activeCat !== "all" && item.cat !== activeCat) return false;
+          if (!q) return true;
+          const hay = (item.title + " " + item.desc + " " + item.label).toLocaleLowerCase("tr");
+          return hay.includes(q);
+        });
+        document.getElementById("kbCount").textContent = filtered.length + " sonuç";
+        grid.innerHTML = filtered.map((item) =>
+          "<article class='kb-card " + escapeHtml(item.cat) + "'>" +
+          "<div class='kb-cat'>" + escapeHtml(item.label) + "</div>" +
+          "<div class='kb-title'>" + escapeHtml(item.title) + "</div>" +
+          "<div class='kb-desc'>" + escapeHtml(item.desc) + "</div>" +
+          "</article>"
+        ).join("");
+      }
+
+      document.getElementById("kbSearch").addEventListener("input", renderKB);
+      document.querySelectorAll(".pill-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".pill-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeCat = btn.dataset.cat;
+          renderKB();
+        });
+      });
+
+      renderKB();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">Privacy-First Güvenli Okul Teknik Mimarisi</title>
+  <desc id="arch-desc">Çevrim içi anonim bildirim ve çevrimdışı hibrit girişlerden kimliksizleştirme sınırına, insan onayı kapısına, destekleyici müdahaleye ve bağımsız akademik denetime uzanan 4 katmanlı mimari diyagram.</desc>
+
+  <defs>
+    <style>
+      .f { font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; }
+      .h1 { font-size: 23px; font-weight: 800; fill: #0F172A; }
+      .hsub { font-size: 13px; font-weight: 500; fill: #475569; }
+      .col-label { font-size: 11px; font-weight: 800; letter-spacing: 1px; fill: #475569; }
+      .box-k { font-size: 10.5px; font-weight: 800; letter-spacing: 0.7px; }
+      .box-t { font-size: 14px; font-weight: 800; fill: #0F172A; }
+      .box-s { font-size: 11.5px; font-weight: 400; fill: #334155; }
+      .boundary-lbl { font-size: 11.5px; font-weight: 800; fill: #0B3C5D; letter-spacing: 0.7px; }
+      .ban-title { font-size: 14px; font-weight: 800; fill: #FFFFFF; letter-spacing: 0.6px; }
+      .ban-item { font-size: 12.5px; font-weight: 700; fill: #FEE2E2; }
+      .edge-lbl { font-size: 10.5px; font-weight: 700; fill: #334155; }
+    </style>
+
+    <marker id="arrowNavy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0B3C5D"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D6F42"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+    <marker id="arrowCrimson" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A31F34"/>
+    </marker>
+
+    <filter id="sh" x="-8%" y="-10%" width="116%" height="124%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.09"/>
+    </filter>
+    <pattern id="bgDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1" fill="#CBD5E1" opacity="0.65"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="640" fill="#F8FAFC"/>
+  <rect width="1280" height="640" fill="url(#bgDots)"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1280" height="76" fill="#FFFFFF"/>
+  <line x1="0" y1="76" x2="1280" y2="76" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="38" y="18" width="7" height="40" rx="3.5" fill="#0B3C5D"/>
+  <text x="58" y="40" class="f h1">Privacy-First Güvenli Okul Teknik Mimarisi (4 Katmanlı Model)</text>
+  <text x="58" y="60" class="f hsub">MIT Delegasyonu • SÇT MUN 2026 • Kimliksizleştirme, İnsan Onayı, Çevrimdışı Hibrit Erişim ve Bağımsız Akademik Denetim</text>
+
+  <!-- Column Headers -->
+  <text x="166" y="106" text-anchor="middle" class="f col-label">1. GİRİŞ &amp; SİNYAL KATMANI</text>
+  <text x="640" y="106" text-anchor="middle" class="f col-label">2. PRIVACY BOUNDARY &amp; İNSAN ONAYI</text>
+  <text x="1104" y="106" text-anchor="middle" class="f col-label">3. MÜDAHALE &amp; DENETİM</text>
+
+  <!-- Central Privacy Boundary Box -->
+  <rect x="366" y="120" width="548" height="388" rx="18" fill="#EFF6FF" fill-opacity="0.72" stroke="#0B3C5D" stroke-width="2.2" stroke-dasharray="8 6"/>
+  <rect x="498" y="109" width="284" height="24" rx="12" fill="#FFFFFF" stroke="#0B3C5D" stroke-width="1.5"/>
+  <text x="640" y="125" text-anchor="middle" class="f boundary-lbl">PRIVACY BOUNDARY • YEREL BARINDIRMA</text>
+
+  <!-- LEFT COLUMN: Inputs -->
+  <g filter="url(#sh)">
+    <rect x="38" y="150" width="256" height="108" rx="14" fill="#FFFFFF" stroke="#0B3C5D" stroke-width="1.6"/>
+    <rect x="38" y="150" width="256" height="8" rx="4" fill="#0B3C5D"/>
+    <text x="56" y="178" class="f box-k" fill="#0B3C5D">ÇEVRİM İÇİ KANAL</text>
+    <text x="56" y="200" class="f box-t">Anonim Öğrenci Bildirimi</text>
+    <text x="56" y="220" class="f box-s">Şiddet, zorbalık ve dijital tehditler için</text>
+    <text x="56" y="237" class="f box-s">şifreli, misilleme riski olmayan başvuru.</text>
+
+    <rect x="38" y="282" width="256" height="96" rx="14" fill="#FFFFFF" stroke="#145A88" stroke-width="1.6"/>
+    <rect x="38" y="282" width="256" height="8" rx="4" fill="#145A88"/>
+    <text x="56" y="310" class="f box-k" fill="#145A88">ERKEN RİSK SİNYALİ</text>
+    <text x="56" y="332" class="f box-t">Okul İklimi Geri Bildirimi</text>
+    <text x="56" y="352" class="f box-s">Toplulaştırılmış, kişisel kimlik içermeyen</text>
+    <text x="56" y="368" class="f box-s">dönemsel güven ve risk eğilimleri.</text>
+
+    <rect x="38" y="402" width="256" height="102" rx="14" fill="#ECFDF5" stroke="#1D6F42" stroke-width="1.6"/>
+    <rect x="38" y="402" width="256" height="8" rx="4" fill="#1D6F42"/>
+    <text x="56" y="430" class="f box-k" fill="#1D6F42">ÇEVRİMDIŞI HİBRİT YOL</text>
+    <text x="56" y="452" class="f box-t">Kırsal &amp; Düşük Altyapılı Okul</text>
+    <text x="56" y="472" class="f box-s">Basılı kılavuz, kapalı kutu başvuru ve</text>
+    <text x="56" y="488" class="f box-s">yüz yüze rehberlik şablonları.</text>
+  </g>
+
+  <!-- MIDDLE COLUMN: Processing inside Privacy Boundary -->
+  <g filter="url(#sh)">
+    <rect x="406" y="158" width="468" height="86" rx="14" fill="#FFFFFF" stroke="#0B3C5D" stroke-width="1.8"/>
+    <rect x="406" y="158" width="8" height="86" rx="4" fill="#0B3C5D"/>
+    <text x="430" y="182" class="f box-k" fill="#0B3C5D">KATMAN 1 • VERİ MİNİMİZASYONU</text>
+    <text x="430" y="205" class="f box-t">Kimliksizleştirme ve Şifreleme Katmanı</text>
+    <text x="430" y="226" class="f box-s">Ad, fotoğraf, cihaz kimliği ve konum ayrıştırılır • Ulusal mevzuata tam uyum • Saklama sınırı.</text>
+
+    <rect x="406" y="274" width="468" height="86" rx="14" fill="#FFFFFF" stroke="#B45309" stroke-width="1.8"/>
+    <rect x="406" y="274" width="8" height="86" rx="4" fill="#B45309"/>
+    <text x="430" y="298" class="f box-k" fill="#B45309">KATMAN 2 • AÇIK KAYNAK ANALİZ</text>
+    <text x="430" y="321" class="f box-t">Algoritmik Önyargı ve Etik Filtresi</text>
+    <text x="430" y="342" class="f box-s">Kod tamamen şeffaf ve denetlenebilir • Ayrımcı etiketleme engellenir • Yalnızca erken sinyal üretilir.</text>
+
+    <rect x="406" y="390" width="468" height="96" rx="14" fill="#FEF2F2" stroke="#A31F34" stroke-width="2"/>
+    <rect x="406" y="390" width="8" height="96" rx="4" fill="#A31F34"/>
+    <text x="430" y="415" class="f box-k" fill="#A31F34">KATMAN 3 • ZORUNLU İNSAN ONAYI KAPISI</text>
+    <text x="430" y="438" class="f box-t">Eğitimli Öğretmen &amp; Psikososyal Destek Ekibi</text>
+    <text x="430" y="459" class="f box-s">Hiçbir yazılım tek başına karar veremez • İtiraz ve düzeltme hakkı açıktır.</text>
+    <text x="430" y="475" class="f box-s">Çevrimdışı hibrit bildirimler de doğrudan bu insan değerlendirme kapısına ulaşır.</text>
+  </g>
+
+  <!-- RIGHT COLUMN: Outcomes & Audit -->
+  <g filter="url(#sh)">
+    <rect x="980" y="150" width="262" height="114" rx="14" fill="#FFFFFF" stroke="#1D6F42" stroke-width="1.8"/>
+    <rect x="980" y="150" width="262" height="8" rx="4" fill="#1D6F42"/>
+    <text x="998" y="178" class="f box-k" fill="#1D6F42">DESTEKLEYİCİ EYLEM</text>
+    <text x="998" y="200" class="f box-t">Psikososyal Müdahale</text>
+    <text x="998" y="220" class="f box-s">Cezalandırıcı değil önleyici rehberlik,</text>
+    <text x="998" y="236" class="f box-s">güvenli yönlendirme ve kriz sonrası</text>
+    <text x="998" y="252" class="f box-s">iyileşme desteği.</text>
+
+    <rect x="980" y="286" width="262" height="98" rx="14" fill="#FFFFFF" stroke="#0B3C5D" stroke-width="1.6"/>
+    <rect x="980" y="286" width="262" height="8" rx="4" fill="#0B3C5D"/>
+    <text x="998" y="314" class="f box-k" fill="#0B3C5D">KURUMSAL KAPASİTE</text>
+    <text x="998" y="336" class="f box-t">Üniversite–Okul Kriz Ağı</text>
+    <text x="998" y="356" class="f box-s">Yıllık tatbikat, öğretmen eğitimi ve</text>
+    <text x="998" y="372" class="f box-s">siber olay müdahale simülasyonları.</text>
+
+    <rect x="980" y="406" width="262" height="102" rx="14" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/>
+    <rect x="980" y="406" width="262" height="8" rx="4" fill="#B45309"/>
+    <text x="998" y="434" class="f box-k" fill="#B45309">KATMAN 4 • HESAP VEREBİLİRLİK</text>
+    <text x="998" y="456" class="f box-t">Bağımsız Akademik Denetim</text>
+    <text x="998" y="476" class="f box-s">Önyargı testi, mahremiyet denetimi ve</text>
+    <text x="998" y="492" class="f box-s">yıllık açık şeffaflık etki raporu.</text>
+  </g>
+
+  <!-- ARROWS -->
+  <!-- Online input -> Layer 1 -->
+  <path d="M 294 201 L 400 201" fill="none" stroke="#0B3C5D" stroke-width="2.6" marker-end="url(#arrowNavy)"/>
+  <!-- Climate input -> Layer 1 -->
+  <path d="M 294 330 C 334 330, 338 220, 400 218" fill="none" stroke="#0B3C5D" stroke-width="2.2" marker-end="url(#arrowNavy)"/>
+  <!-- Offline hybrid -> Layer 3 Human Gate -->
+  <path d="M 294 452 L 400 452" fill="none" stroke="#1D6F42" stroke-width="2.6" stroke-dasharray="6 4" marker-end="url(#arrowGreen)"/>
+  <text x="346" y="443" text-anchor="middle" class="f edge-lbl" fill="#1D6F42">Doğrudan</text>
+
+  <!-- Internal vertical flow -->
+  <path d="M 640 244 L 640 269" fill="none" stroke="#0B3C5D" stroke-width="2.6" marker-end="url(#arrowNavy)"/>
+  <path d="M 640 360 L 640 385" fill="none" stroke="#B45309" stroke-width="2.6" marker-end="url(#arrowAmber)"/>
+
+  <!-- Layer 3 Human Gate -> Interventions -->
+  <path d="M 874 420 C 930 420, 922 208, 974 208" fill="none" stroke="#1D6F42" stroke-width="2.6" marker-end="url(#arrowGreen)"/>
+  <path d="M 874 438 C 935 438, 925 335, 974 335" fill="none" stroke="#0B3C5D" stroke-width="2.2" marker-end="url(#arrowNavy)"/>
+  <path d="M 874 456 L 974 456" fill="none" stroke="#B45309" stroke-width="2.2" marker-end="url(#arrowAmber)"/>
+
+  <!-- Audit Feedback Loop back to Layer 2 -->
+  <path d="M 1111 508 L 1111 530 C 1111 540, 1105 542, 1096 542 L 640 542 C 625 542, 622 536, 622 526 L 622 510" fill="none" stroke="#A31F34" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#arrowCrimson)"/>
+  <rect x="752" y="530" width="246" height="22" rx="11" fill="#FFFFFF" stroke="#A31F34" stroke-width="1.2"/>
+  <text x="875" y="545" text-anchor="middle" class="f edge-lbl" fill="#A31F34">Sürekli İyileştirme &amp; Denetim Geri Bildirimi</text>
+
+  <!-- RED PROHIBITED ZONE BANNER -->
+  <rect x="38" y="566" width="1204" height="58" rx="12" fill="#7F1D1D"/>
+  <rect x="38" y="566" width="10" height="58" rx="5" fill="#EF4444"/>
+  <text x="64" y="590" class="f ban-title">YASAK BÖLGE — KIRMIZI ÇİZGİLER (MİMARİDE KESİNLİKLE YER ALMAZ)</text>
+  <text x="64" y="611" class="f ban-item">✕ Yüz Tanıma YOK   •   ✕ Kitlesel Biyometrik İzleme YOK   •   ✕ Kara Kutu Otomatik Ceza YOK   •   ✕ Üçüncü Tarafa Veri Satışı YOK   •   ✕ Tekelci Kapalı Kilit YOK</text>
+</svg>

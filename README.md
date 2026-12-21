@@ -1,18 +1,20 @@
 <div align="center">
 
+![MIT Delegasyonu — SÇT MUN 2026 Hero Banner](./assets/hero-banner.svg)
+
 # 🛡️ sct-mun-mit-delegation
 
-**SÇT MUN 2026 — Massachusetts Institute of Technology (MIT) Delegasyonu Kapsamlı Hazırlık, Diplomasi ve Strateji El Kitabı**
+**SÇT MUN 2026 — Massachusetts Institute of Technology (MIT) Delegasyonu Kapsamlı Hazırlık, Canlı Komuta Merkezi ve Diplomasi El Kitabı**
 
+![CI](https://github.com/bahattinyunus/sct-mun-mit-delegation/actions/workflows/validate.yml/badge.svg)
 ![SÇT MUN 2026](https://img.shields.io/badge/Etkinlik-S%C3%87T%20MUN%202026-0B3C5D?style=for-the-badge)
 ![MIT Delegasyonu](https://img.shields.io/badge/Delegasyon-MIT-A31F34?style=for-the-badge)
 ![Tarih](https://img.shields.io/badge/Tarih-21%20Aral%C4%B1k%202026-1D6F42?style=for-the-badge)
-![Konum](https://img.shields.io/badge/Konum-Hacettepe%20%C3%9Cniversitesi-2C3E50?style=for-the-badge)
-![Dil](https://img.shields.io/badge/Dil-T%C3%BCrk%C3%A7e%20%2F%20MUN-4A5568?style=for-the-badge)
+![GitHub Pages](https://img.shields.io/badge/Web-GitHub%20Pages%20Haz%C4%B1r-0B3C5D?style=for-the-badge)
 ![Çevrimdışı HTML](https://img.shields.io/badge/%C3%87evrimd%C4%B1%C5%9F%C4%B1-HTML%20%2F%20A4%20PDF-B45309?style=for-the-badge)
 ![MIT License](https://img.shields.io/badge/Lisans-MIT%20License-0066CC?style=for-the-badge)
 
-**Hızlı Erişim:** [🖨️ Yazdırılabilir A4 Delege Dosyası (`sct_mun_mit_hazirlik.html`)](./sct_mun_mit_hazirlik.html) • [🗺️ Vektörel Zihin Haritası (`SVG`)](./assets/mit_mun_zihin_haritasi.svg) • [📜 Lisans (`MIT`)](./LICENSE)
+**Hızlı Erişim:** [🎛️ Canlı Komuta Merkezi (`index.html`)](./index.html) • [🖨️ A4 PDF Delege Dosyası (`sct_mun_mit_hazirlik.html`)](./sct_mun_mit_hazirlik.html) • [🗺️ Zihin Haritası](./assets/mit_mun_zihin_haritasi.svg) • [🏗️ Teknik Mimari](./assets/privacy-first-architecture.svg) • [📜 Lisans](./LICENSE)
 
 </div>
 
@@ -23,7 +25,21 @@
 
 Bu repository (`sct-mun-mit-delegation`), **21 Aralık 2026** tarihinde **Tunçalp Kongre Merkezi / Hacettepe Üniversitesi** ev sahipliğinde düzenlenen **SÇT MUN 2026** konferansında **MIT (Massachusetts Institute of Technology)** delegasyonunun tüm stratejik hazırlıklarını, uluslararası hukuk dayanaklarını, kürsü konuşma metinlerini, hafıza kartlarını, kriz senaryolarını, 10 maddelik karar taslağı paketini, usul komutlarını, MUN terimler sözlüğünü, diplomatik not şablonlarını ve görsel zihin haritalarını tek bir çatı altında toplamak amacıyla hazırlanmıştır.
 
-**Yönetici Özeti:** MIT delegasyonu komitede **gözetim yerine mahremiyeti**, **tepkisellik yerine kanıt temelli erken uyarıyı**, **kapalı lisanslı tekeller yerine açık kaynak (`open-source`) eşitliğini** ve **salt cezalandırma yerine öğretmen–psikososyal destek merkezli insan odaklı müdahaleyi** savunur. Bu depo hem dijital araştırma için `README.md` ana kılavuzunu hem de konferans salonunda internet olmadan A4 PDF olarak yazdırılıp kullanılabilecek [`sct_mun_mit_hazirlik.html`](./sct_mun_mit_hazirlik.html) delege dosyasını içerir.
+**Yönetici Özeti:** MIT delegasyonu komitede **gözetim yerine mahremiyeti**, **tepkisellik yerine kanıt temelli erken uyarıyı**, **kapalı lisanslı tekeller yerine açık kaynak (`open-source`) eşitliğini** ve **salt cezalandırma yerine öğretmen–psikososyal destek merkezli insan odaklı müdahaleyi** savunur. Bu depo hem dijital araştırma için `README.md` ana kılavuzunu ve `docs/` modüler belgelerini, hem canlı oturumda kullanabileceğiniz [`index.html`](./index.html) komuta merkezini, hem de internet olmadan A4 PDF olarak yazdırılabilecek [`sct_mun_mit_hazirlik.html`](./sct_mun_mit_hazirlik.html) delege dosyasını içerir.
+
+### 🎛️ Canlı Komuta Merkezi & Modüler Dokümantasyon Vitrini
+
+| Modül | Dosya | Öne Çıkan Özellikler |
+| :--- | :--- | :--- |
+| **Canlı Komite Komuta Merkezi** | [`index.html`](./index.html) | GitHub Pages hazır, %100 çevrimdışı, koyu/açık tema: Kürsü zamanlayıcısı + konuşma koçu, canlı blok takipçisi, not üretici, interaktif taslak oluşturucu, anlık arama. |
+| **A4 PDF Delege Dosyası** | [`sct_mun_mit_hazirlik.html`](./sct_mun_mit_hazirlik.html) | `@media print` A4 düzeni, gömülü vektörel şemalar, `localStorage` destekli operatif madde takip ve kontrol listesi. |
+| **Resmi Pozisyon Belgesi** | [`docs/position-paper.md`](./docs/position-paper.md) | 5 bölümlü resmi MUN pozisyon belgesi, uluslararası hukuk dayanakları ve kaynakça. |
+| **Tam Karar Taslağı 1.1** | [`docs/draft-resolution.md`](./docs/draft-resolution.md) | 8 giriş maddesi + `(a)/(b)/(c)` alt maddeli 10 operatif madde, Sponsor/Signatory tablosu ve değişiklik kılavuzu. |
+| **Konuşma Bankası (17 Metin)** | [`docs/speech-bank.md`](./docs/speech-bank.md) | Açılış, GSL, 7 modere, 4 kriz, 2 değişiklik savunma, sponsor sunuşu ve kapanış + hafıza kartları. |
+| **Lobi & Kriz El Kitabı** | [`docs/crisis-and-lobbying-playbook.md`](./docs/crisis-and-lobbying-playbook.md) | 15 dk serbest müzakere taktiği, 6 delegasyon arketipi, 4 kriz aksiyon kartı, 9 savunma, 10 POI. |
+| **Usul & Oylama Rehberi** | [`docs/rules-of-procedure.md`](./docs/rules-of-procedure.md) | Önerge öncelik merdiveni, yeter sayı/çoğunluk, yoklamalı oylama, madde bölme ve 26 terimli sözlük. |
+| **Katkı & Sürüm Yönetimi** | [`CONTRIBUTING.md`](./CONTRIBUTING.md) • [`CHANGELOG.md`](./CHANGELOG.md) | Açık kaynak katkı kuralları, şablonlar ve sürüm tarihçesi (`v1.0.0` → `v3.0.0`). |
+| **Otomatik Doğrulayıcı & CI** | [`scripts/validate_repo.py`](./scripts/validate_repo.py) | UTF-8, SVG XML, iç/göreli link, kod çiti, HTML denge ve çevrimdışı garantisi kontrolleri (GitHub Actions). |
 
 ---
 
@@ -106,18 +122,44 @@ Karar taslağında ve kürsüde argümanlarımızı sağlam temellere oturtmak i
 
 ```text
 sct-mun-mit-delegation/
-├── README.md                                  # Kapsamlı strateji, konuşma, taslak ve usul el kitabı (Ana rehber)
+├── README.md                                  # Kapsamlı ana strateji, diplomasi ve rehber el kitabı
+├── index.html                                 # GitHub Pages hazır, çevrimdışı Canlı Komite Komuta Merkezi (5 sekme)
 ├── sct_mun_mit_hazirlik.html                  # Çevrimdışı çalışan, A4 PDF yazdırılabilir interaktif delege dosyası
+├── CONTRIBUTING.md                            # Açık kaynak katkı ve uyarlama rehberi
+├── CHANGELOG.md                               # Sürüm tarihçesi (v1.0.0 → v3.0.0)
+├── LICENSE                                    # MIT License (Açık kaynak paylaşım lisansı)
+├── .gitignore                                 # Git yoksayma kuralları
 ├── assets/
-│   └── mit_mun_zihin_haritasi.svg             # Yüksek çözünürlüklü vektörel strateji zihin haritası
-└── LICENSE                                    # MIT License (Açık kaynak paylaşım lisansı)
+│   ├── hero-banner.svg                        # GitHub README üst kapak afişi
+│   ├── mit_mun_zihin_haritasi.svg             # Yüksek çözünürlüklü vektörel strateji zihin haritası
+│   └── privacy-first-architecture.svg         # 4 katmanlı Privacy-First teknik mimari diyagramı
+├── docs/
+│   ├── position-paper.md                      # Resmi MUN Pozisyon Belgesi
+│   ├── draft-resolution.md                    # (a)/(b)/(c) alt maddeli Tam Karar Taslağı 1.1
+│   ├── speech-bank.md                         # 17 metinlik kapsamlı konuşma bankası
+│   ├── crisis-and-lobbying-playbook.md        # Lobi, bloklaşma ve kriz yönetimi el kitabı
+│   └── rules-of-procedure.md                  # Usul kuralları, oylama ve 26 terimli sözlük
+├── scripts/
+│   └── validate_repo.py                       # UTF-8, SVG XML, link ve HTML doğrulayıcı
+└── .github/
+    ├── workflows/validate.yml                 # GitHub Actions otomatik doğrulama ve JS sözdizimi CI
+    ├── ISSUE_TEMPLATE/
+    │   ├── policy-proposal.md                 # Politika önerisi issue şablonu
+    │   └── delegation-adaptation.md           # Delegasyon uyarlama issue şablonu
+    └── PULL_REQUEST_TEMPLATE.md               # Pull Request kontrol listesi şablonu
 ```
 
 | Dosya | Format | Kullanım Amacı |
 | :--- | :--- | :--- |
-| [`README.md`](./README.md) | Markdown (`UTF-8`) | GitHub üzerinden okunabilir tam kapsamlı araştırma, konuşma, karar taslağı ve usul el kitabı. |
+| [`index.html`](./index.html) | HTML5 / CSS3 / JS | Canlı komite oturumunda kullanılan 5 sekmeli çevrimdışı komuta merkezi (zamanlayıcı, blok, not, taslak, arama). |
 | [`sct_mun_mit_hazirlik.html`](./sct_mun_mit_hazirlik.html) | HTML5 / CSS3 / JS | İnternet olmadan açılabilen, etkileşimli kontrol listesi ve tek tıkla A4 PDF yazdırma özelliği olan delege dosyası. |
-| [`assets/mit_mun_zihin_haritasi.svg`](./assets/mit_mun_zihin_haritasi.svg) | Vektörel SVG | 3 politika sütununu ve komite diplomasi akışını tek bakışta özetleyen yüksek kaliteli zihin haritası. |
+| [`README.md`](./README.md) | Markdown (`UTF-8`) | GitHub üzerinden okunabilir tam kapsamlı araştırma, konuşma, karar taslağı ve usul el kitabı. |
+| [`assets/hero-banner.svg`](./assets/hero-banner.svg) | Vektörel SVG | Üst başlık kapak afişi ve özet metrik kartları. |
+| [`assets/mit_mun_zihin_haritasi.svg`](./assets/mit_mun_zihin_haritasi.svg) | Vektörel SVG | 3 politika sütununu ve komite diplomasi akışını özetleyen zihin haritası. |
+| [`assets/privacy-first-architecture.svg`](./assets/privacy-first-architecture.svg) | Vektörel SVG | Kimliksizleştirme sınırı, insan onayı kapısı, hibrit yol ve kırmızı çizgileri gösteren teknik mimari. |
+| [`docs/`](./docs/position-paper.md) | Markdown (`5` belge) | Pozisyon belgesi, tam karar taslağı, konuşma bankası, kriz playbook'u ve usul kuralları. |
+| [`scripts/validate_repo.py`](./scripts/validate_repo.py) | Python 3 | Kodlama, SVG XML, link, kod çiti, HTML denge ve çevrimdışı uyumluluk doğrulayıcısı. |
+| [`CONTRIBUTING.md`](./CONTRIBUTING.md) • [`CHANGELOG.md`](./CHANGELOG.md) | Markdown (`UTF-8`) | Katkı ilkeleri ve sürüm günlüğü. |
 | [`LICENSE`](./LICENSE) | Metin (`MIT`) | Depodaki şablon ve hazırlık materyallerinin açık kaynak paylaşım ve uyarlama koşulları. |
 
 ### Vektörel Strateji Zihin Haritası
@@ -250,6 +292,8 @@ Komite boyunca **kanıt temelli politika üretimi**, **etik yapay zeka**, **öğ
 | **3. Bilimsel İş Birliği ve Açık Erişim** | Düşük bütçeli okullar dâhil her eğitim kurumuna eşit güvenlik kapasitesi kazandırmak. | Üniversite–okul eşleştirme ağı, açık kaynaklı kod ve yönerge kütüphanesi, çevrimdışı uygulanabilir kriz simülasyon setleri. | Açık lisanslama, yerel dil ve kültürel uyarlama hakkı, ticari bağımlılığı engelleyen şeffaf yönetişim. | Platforma erişen gönüllü kurum sayısı, yıllık düzenlenen ortak çalıştay ve simülasyon adedi. |
 
 ### 4 Katmanlı Güvenli Okul Yönetişim Modeli
+
+![Privacy-First Güvenli Okul Teknik Mimarisi](./assets/privacy-first-architecture.svg)
 
 | Katman | Sorumlu Yapı | Temel İşlev | Yasaklanan Uygulama |
 | :--- | :--- | :--- | :--- |

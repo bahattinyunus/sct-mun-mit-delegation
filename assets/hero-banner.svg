@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">MIT Delegasyonu — SÇT MUN 2026 Hero Banner</title>
+  <desc id="hero-desc">Okullarda Şiddet, Suç ve Güvenlik Krizleri gündemi için MIT Delegasyonu resmi açık kaynak strateji ve komuta merkezi afişi.</desc>
+
+  <defs>
+    <style>
+      .f { font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; }
+      .eyebrow { font-size: 13px; font-weight: 800; letter-spacing: 2.2px; fill: #FDE68A; }
+      .headline { font-size: 42px; font-weight: 900; fill: #FFFFFF; letter-spacing: -0.4px; }
+      .subline { font-size: 18px; font-weight: 500; fill: #E2E8F0; }
+      .quote { font-size: 15px; font-style: italic; fill: #F8FAFC; }
+      .pill-text { font-size: 12.5px; font-weight: 700; fill: #FFFFFF; }
+      .card-k { font-size: 11px; font-weight: 700; letter-spacing: 0.9px; fill: #CBD5E1; }
+      .card-v { font-size: 20px; font-weight: 800; fill: #FFFFFF; }
+      .card-s { font-size: 11.5px; font-weight: 500; fill: #E2E8F0; }
+    </style>
+
+    <linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07283F"/>
+      <stop offset="48%" stop-color="#0B3C5D"/>
+      <stop offset="78%" stop-color="#6B1424"/>
+      <stop offset="100%" stop-color="#A31F34"/>
+    </linearGradient>
+
+    <linearGradient id="accentLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#FDA4AF"/>
+    </linearGradient>
+
+    <radialGradient id="glow1" cx="85%" cy="20%" r="45%">
+      <stop offset="0%" stop-color="#FDA4AF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FDA4AF" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glow2" cx="12%" cy="85%" r="40%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="techGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#FFFFFF" stroke-width="0.7" stroke-opacity="0.06"/>
+    </pattern>
+
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#020617" flood-opacity="0.30"/>
+    </filter>
+  </defs>
+
+  <!-- Base Background -->
+  <rect width="1280" height="320" rx="18" fill="url(#heroBg)"/>
+  <rect width="1280" height="320" rx="18" fill="url(#glow1)"/>
+  <rect width="1280" height="320" rx="18" fill="url(#glow2)"/>
+  <rect width="1280" height="320" rx="18" fill="url(#techGrid)"/>
+
+  <!-- Subtle Geometric Shield & Orbit Decor -->
+  <g opacity="0.14" stroke="#FFFFFF" fill="none">
+    <circle cx="1110" cy="160" r="130" stroke-width="1.2" stroke-dasharray="6 6"/>
+    <circle cx="1110" cy="160" r="175" stroke-width="1"/>
+    <circle cx="1110" cy="160" r="220" stroke-width="0.8" stroke-dasharray="3 9"/>
+  </g>
+
+  <!-- Left Content Area -->
+  <rect x="52" y="42" width="320" height="28" rx="14" fill="rgba(255,255,255,0.12)" stroke="rgba(253,230,138,0.45)" stroke-width="1"/>
+  <text x="212" y="61" text-anchor="middle" class="f eyebrow">MIT DELEGASYONU • SÇT MUN 2026</text>
+
+  <text x="52" y="118" class="f headline">Okullarda Şiddet, Suç ve</text>
+  <text x="52" y="164" class="f headline">Güvenlik Krizleri</text>
+
+  <text x="52" y="198" class="f subline">Eğitim Ortamlarının Korunması İçin Uluslararası Yönerge Hazırlığı</text>
+
+  <rect x="52" y="216" width="590" height="2" rx="1" fill="url(#accentLine)" opacity="0.85"/>
+
+  <text x="52" y="244" class="f quote">“Güvenlik + Özgürlük: Bilimsel Denge” — Tunçalp Kongre Merkezi / Hacettepe Üniversitesi</text>
+
+  <!-- 4 Summary Pills -->
+  <g transform="translate(52, 264)">
+    <rect x="0" y="0" width="136" height="32" rx="16" fill="rgba(163,31,52,0.75)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+    <text x="68" y="20" text-anchor="middle" class="f pill-text">Privacy-First</text>
+
+    <rect x="148" y="0" width="136" height="32" rx="16" fill="rgba(29,111,66,0.78)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+    <text x="216" y="20" text-anchor="middle" class="f pill-text">Open-Source</text>
+
+    <rect x="296" y="0" width="138" height="32" rx="16" fill="rgba(11,60,93,0.82)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+    <text x="365" y="20" text-anchor="middle" class="f pill-text">İnsan Odaklı</text>
+
+    <rect x="446" y="0" width="232" height="32" rx="16" fill="rgba(15,23,42,0.72)" stroke="rgba(253,230,138,0.45)" stroke-width="1"/>
+    <text x="562" y="20" text-anchor="middle" class="f pill-text">Çevrimdışı Komuta Merkezi</text>
+  </g>
+
+  <!-- Right Floating Metric Cards -->
+  <g filter="url(#cardShadow)">
+    <rect x="850" y="44" width="184" height="106" rx="14" fill="rgba(15,23,42,0.68)" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+    <text x="870" y="70" class="f card-k">KARAR TASLAĞI</text>
+    <text x="870" y="102" class="f card-v">10 Operatif</text>
+    <text x="870" y="128" class="f card-s">8 Giriş • Alt Maddeli</text>
+
+    <rect x="1048" y="44" width="184" height="106" rx="14" fill="rgba(15,23,42,0.68)" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+    <text x="1068" y="70" class="f card-k">KONUŞMA BANKASI</text>
+    <text x="1068" y="102" class="f card-v">17 Metin</text>
+    <text x="1068" y="128" class="f card-s">Açılış • GSL • Modere • Kriz</text>
+
+    <rect x="850" y="166" width="184" height="106" rx="14" fill="rgba(15,23,42,0.68)" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+    <text x="870" y="192" class="f card-k">MÜZAKERE &amp; SAVUNMA</text>
+    <text x="870" y="224" class="f card-v">9 İtiraz • 10 POI</text>
+    <text x="870" y="250" class="f card-s">4 Kriz • 6 Not Şablonu</text>
+
+    <rect x="1048" y="166" width="184" height="106" rx="14" fill="rgba(163,31,52,0.72)" stroke="rgba(253,230,138,0.45)" stroke-width="1.2"/>
+    <text x="1068" y="192" class="f card-k">CANLI UYGULAMA</text>
+    <text x="1068" y="224" class="f card-v">21 Ara 2026</text>
+    <text x="1068" y="250" class="f card-s">10.00–17.30 • TR / MUN</text>
+  </g>
+
+  <!-- Subtle Outer Border -->
+  <rect x="1" y="1" width="1278" height="318" rx="17" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+</svg>

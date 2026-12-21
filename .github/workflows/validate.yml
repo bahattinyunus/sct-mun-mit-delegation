@@ -1,0 +1,45 @@
+name: Repo Doğrulama
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Kodlama, SVG, link ve HTML doğrulamasını çalıştır
+        run: python scripts/validate_repo.py
+
+      - name: HTML içi JavaScript sözdizimi kontrolü
+        run: |
+          python - <<'EOF'
+          import re, subprocess, tempfile, pathlib
+          for name in ["index.html", "sct_mun_mit_hazirlik.html"]:
+              text = pathlib.Path(name).read_text(encoding="utf-8")
+              scripts = re.findall(r"<script[^>]*>(.*?)</script>", text, flags=re.S | re.I)
+              for idx, code in enumerate(scripts, 1):
+                  with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as tf:
+                      tf.write(code)
+                      tmp_path = tf.name
+                  res = subprocess.run(["node", "--check", tmp_path], capture_output=True, text=True)
+                  pathlib.Path(tmp_path).unlink(missing_ok=True)
+                  if res.returncode != 0:
+                      raise SystemExit(f"JS hata ({name} script #{idx}): {res.stderr}")
+                  print(f"OK: {name} script #{idx}")
+          EOF

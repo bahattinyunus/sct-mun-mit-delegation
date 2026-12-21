@@ -1,0 +1,17 @@
+# İşletim sistemi dosyaları
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editör / IDE klasörleri
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Geçici / yedek dosyalar
+*.tmp
+*.bak
+__pycache__/
+*.pyc
+node_modules/
