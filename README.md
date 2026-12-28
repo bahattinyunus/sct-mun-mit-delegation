@@ -4,6 +4,9 @@
 
 # 🛡️ sct-mun-mit-delegation
 
+> *“İnsan bu dünyaya ilim ve dua vasıtasıyla tekemmül etmek için gelmiştir.”*  
+> — **Bediüzzaman Said Nursî**
+
 **SÇT MUN 2026 — Massachusetts Institute of Technology (MIT) Delegasyonu Kapsamlı Hazırlık, Canlı Komuta Merkezi ve Diplomasi El Kitabı**
 
 ![CI](https://github.com/bahattinyunus/sct-mun-mit-delegation/actions/workflows/validate.yml/badge.svg)
