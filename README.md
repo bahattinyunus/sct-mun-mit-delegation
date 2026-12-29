@@ -849,3 +849,10 @@ Bu repository **MIT License** altında açık kaynak olarak paylaşılmaktadır.
 **MIT Delegasyonu olarak tüm katılımcılara verimli, saygılı ve bilimsel bir konferans dileriz! 🚀**
 
 </div>
+
+---
+
+<p align="center">
+  <em>“İnsan bu dünyaya ilim ve dua vasıtasıyla tekemmül etmek için gelmiştir.”</em><br>
+  <sub>— Bediüzzaman Said Nursî</sub>
+</p>
